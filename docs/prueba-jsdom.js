@@ -4688,6 +4688,185 @@ console.log('\n=== 74. La página del pase: el hito que toca a la vista, y recar
   }
 }
 
+console.log('\n=== 75. Los topes del día: tiempo en el sitio y Twitch, con artefactos ===');
+// Dos avisos de buenas noticias —«ya puedes parar»— que tienen que contar el tope de HOY: el de
+// tiempo en el sitio llega subido en `timeOnSiteCap` (Ba`li Arches: 6, luego 7) y el de Twitch no
+// llega nunca, así que solo vale `underCap: false`, que el sitio manda con el extra del artefacto
+// ya cobrado. Y como Twitch se ve en OTRA pestaña, la de AWA tiene que releer de fondo mientras el
+// contador sube, y solo entonces.
+{
+  // Un Centro de control con los contadores que se le pidan. Parte de un volcado real y cambia
+  // solo `dailyArpData`, que es de donde lee el script.
+  const conArp = (o) => {
+    const base = leer('dom-control-center-twitch-progress-2026-08.html');
+    const re = /dailyArpData\s*=\s*\{[\s\S]*?\}\s*\}\s*;/g;
+    const n = (base.match(re) || []).length;
+    if (n !== 1) throw new Error('conArp: ' + n + ' dailyArpData en el volcado');
+    const obj = { timeOnSiteArp: o.tos, timeOnSiteCap: o.cap, dailyArp: 40, twitchData: {
+      startedAt: '2026-08-25 00:03:01', updatedAt: '2026-08-25 00:11:25', totalPoints: o.total,
+      timeWatched: 7, bonusPoints: o.bonus || 0, pointsToAward: 0, underCap: o.under } };
+    return base.replace(re, 'dailyArpData = ' + JSON.stringify(obj) + ';');
+  };
+  const cc = (w) => w.fetched.filter((u) => /control-center$/.test(u)).length;
+  const aviso = (w) => JSON.parse(w.localStorage.getItem('awa-arp-aviso') || 'null');
+  const tipos = (w) => { const a = aviso(w); return a ? a.avisos.map((x) => x.tipo).sort().join(',') : ''; };
+  const del = (w, tipo) => { const a = aviso(w); return a && a.avisos.find((x) => x.tipo === tipo); };
+  const sello = (ms) => { const d = new Date(ms); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
+  // Cuatro horas antes del reinicio, para quedar fuera de la ventana del aviso de fin de día, y
+  // con el amanecer ya visto: así lo único que puede avisar es lo que se prueba.
+  function montar(o, opciones) {
+    let mover; const dialogos = [];
+    const w = mount('dom-homepage-src-2026-08.html', '/', (win) => {
+      win.localStorage.setItem('awa-arp-lang', 'es');
+      if (!opciones || opciones.avisos !== false) win.localStorage.setItem('awa-arp-alert', '1');
+      mover = relojMovible(win, 240);
+      win.localStorage.setItem('awa-arp-visto-amanecer', sello(win.Date.now()));
+      win.__respuestas = { 'control-center': typeof o === 'string' ? o : conArp(o) };
+      capturarTics(win);
+      dobleAviso(win, dialogos);
+    });
+    return { w, dialogos, pasa: (m) => mover(240 - m) };   // m = minutos desde que se montó
+  }
+  const responde = (w, o) => { w.__respuestas['control-center'] = typeof o === 'string' ? o : conArp(o); };
+  const ciclo = async (w) => { tic(w); await tick(); await tick(); };
+
+  {
+    // A. Twitch con un artefacto que sube el tope, viéndolo en otra pestaña. El estado final es el
+    //    volcado real de Scion (15 + 1, underCap false); el intermedio, el mismo con el extra por
+    //    cobrar, como en §62. El tiempo en el sitio ya está hecho, para que no avise él.
+    const BONUS = leer('dom-control-center-twitch-scion-bonus-2026-09-25.html');
+    const de = '"bonusPoints": 1, "pointsToAward": 0, "underCap": false';
+    const PEND = BONUS.split(de).join('"bonusPoints": 0, "pointsToAward": 0, "underCap": true');
+    check('control: el volcado de Scion trae el estado final una vez', BONUS.split(de).length === 2 && PEND.indexOf(de) < 0, '');
+
+    const { w, dialogos, pasa } = montar({ tos: 5, cap: 5, total: 2, under: true }); await tick(); await tick();
+    const c0 = cc(w);
+    check('control: al cargar lee el Centro de control', c0 === 1, JSON.stringify(w.fetched));
+    ocultar(w, true);
+    // Empieza a ver Twitch. La pestaña de AWA aún no ha visto subir nada: la lee el margen de
+    // media hora tras dejarla.
+    responde(w, { tos: 5, cap: 5, total: 8, under: true });
+    const nAntes = w.fetched.length;
+    pasa(15); await ciclo(w);
+    check('oculta, con un tope pendiente y recién dejada, relee a los 15 min', cc(w) === c0 + 1, JSON.stringify(w.fetched));
+    check('y pide SOLO el Centro de control: ni registro, ni pase, ni eventos',
+      w.fetched.slice(nAntes).length === 1, JSON.stringify(w.fetched.slice(nAntes)));
+    responde(w, { tos: 5, cap: 5, total: 14, under: true });
+    pasa(29); await ciclo(w);
+    check('lejos del tope, al paso de 15: a los 14 min no relee', cc(w) === c0 + 1, '');
+    pasa(30); await ciclo(w);
+    check('a los 15 sí, ya fuera del margen, porque el contador sube', cc(w) === c0 + 2, '');
+    // 14 a 0,4/min: el tope está a 2,5 min, así que la siguiente va a los 5, no a los 15.
+    responde(w, PEND);
+    pasa(34); await ciclo(w);
+    check('cerca del tope relee antes: a los 4 min todavía no', cc(w) === c0 + 2, '');
+    pasa(35); await ciclo(w);
+    check('a los 5 min sí', cc(w) === c0 + 3, '');
+    check('con 15 y el extra del artefacto por cobrar NO avisa', !/twitchfull/.test(tipos(w)), tipos(w));
+    responde(w, BONUS);
+    pasa(40); await ciclo(w);
+    check('con el extra cobrado (underCap false) avisa', /twitchfull/.test(tipos(w)), tipos(w));
+    const tw = del(w, 'twitchfull');
+    check('y dice el tope de hoy, 16 ARP, no 15', tw && tw.etiquetas.join() === '16 ARP', JSON.stringify(tw));
+    check('el tiempo en el sitio, hecho desde la primera lectura, no avisa', !/tosfull/.test(tipos(w)), tipos(w));
+    check('la pestaña lleva el 👽', w.document.title.indexOf('👽') === 0, w.document.title);
+    check('con la pestaña de fondo el diálogo espera', dialogos.length === 0, JSON.stringify(dialogos));
+    ocultar(w, false); await tick(); await tick();
+    check('al volver, el diálogo lo dice: Twitch, el tope de hoy y 16 ARP',
+      dialogos.some((d) => /Twitch: ya tienes el tope de hoy, puedes dejar de verlo — 16 ARP/.test(d)), JSON.stringify(dialogos));
+    // Hecho Twitch y hecho el tiempo en el sitio, la pestaña de fondo vuelve a no pedir nada.
+    const cHecho = cc(w);
+    ocultar(w, true);
+    for (const m of [55, 70, 85, 120]) { pasa(m); await ciclo(w); }
+    check('con los dos topes alcanzados, de fondo no relee', cc(w) === cHecho, (cc(w) - cHecho) + ' lecturas');
+  }
+  {
+    // B. Tiempo en el sitio con un artefacto que lo sube a 7, con la pestaña a la vista.
+    const { w, pasa } = montar({ tos: 3, cap: 7, total: 0, under: true }); await tick(); await tick();
+    responde(w, { tos: 5, cap: 7, total: 0, under: true });
+    pasa(15); await ciclo(w);
+    check('a 5 de 7 no avisa: el tope de hoy es el del artefacto', !/tosfull/.test(tipos(w)), tipos(w));
+    responde(w, { tos: 7, cap: 7, total: 0, under: true });
+    pasa(30); await ciclo(w);
+    const t = del(w, 'tosfull');
+    check('a 7 de 7 avisa, con 7 ARP', t && t.etiquetas.join() === '7 ARP', JSON.stringify(aviso(w)));
+    check('y Twitch a cero no avisa', !/twitchfull/.test(tipos(w)), tipos(w));
+    const banda = w.document.querySelector('#awa-arp-widget .awa-w__alert');
+    check('el panel pinta la banda', !!banda && /Tiempo en el sitio: ya tienes el tope de hoy/.test(banda.textContent), banda && banda.textContent);
+    if (banda) banda.click();
+    await tick();
+    check('marcarlo como visto lo apunta para hoy', w.localStorage.getItem('awa-arp-visto-tope-sitio') === sello(w.Date.now()), '');
+    pasa(45); await ciclo(w);
+    check('y no vuelve a avisar ese día', !/tosfull/.test(tipos(w)), tipos(w));
+  }
+  {
+    // C. Entrar con todo hecho no es una noticia: la línea ya sale en verde.
+    const { w, pasa } = montar({ tos: 5, cap: 5, total: 15, under: false }); await tick(); await tick();
+    pasa(15); await ciclo(w);
+    check('con todo hecho desde la primera lectura, ningún aviso de tope', !/full/.test(tipos(w)), tipos(w));
+  }
+  {
+    // D. Sin artefacto, el de siempre: 15 y underCap false.
+    const { w, pasa } = montar({ tos: 5, cap: 5, total: 10, under: true }); await tick(); await tick();
+    responde(w, { tos: 5, cap: 5, total: 15, under: false });
+    pasa(15); await ciclo(w);
+    const tw = del(w, 'twitchfull');
+    check('sin artefacto avisa a los 15, con 15 ARP', tw && tw.etiquetas.join() === '15 ARP', JSON.stringify(aviso(w)));
+  }
+  {
+    // E. Con los avisos apagados, ni aviso ni lecturas de fondo: la pestaña oculta no pide nada.
+    const { w, pasa } = montar({ tos: 2, cap: 5, total: 2, under: true }, { avisos: false }); await tick(); await tick();
+    const c0 = cc(w);
+    ocultar(w, true);
+    responde(w, { tos: 5, cap: 5, total: 15, under: false });
+    for (const m of [15, 30, 45]) { pasa(m); await ciclo(w); }
+    check('avisos apagados: de fondo no relee', cc(w) === c0, (cc(w) - c0) + ' lecturas');
+    check('ni avisa', !aviso(w), tipos(w));
+  }
+  {
+    // F. Dejas de ver Twitch a medias: las lecturas de fondo se acaban solas.
+    const { w, pasa } = montar({ tos: 5, cap: 5, total: 2, under: true }); await tick(); await tick();
+    const c0 = cc(w);
+    ocultar(w, true);
+    responde(w, { tos: 5, cap: 5, total: 8, under: true });
+    pasa(15); await ciclo(w);                     // la ve subir
+    for (const m of [30, 45]) { pasa(m); await ciclo(w); }
+    const tras45 = cc(w) - c0;
+    for (const m of [60, 75, 90, 150, 200]) { pasa(m); await ciclo(w); }
+    check('parado el contador, relee como mucho media hora más y lo deja', tras45 === 3 && cc(w) - c0 === 3,
+      tras45 + ' hasta el min 45, ' + (cc(w) - c0) + ' en total');
+    check('y no avisa de nada', !/full/.test(tipos(w)), tipos(w));
+  }
+  {
+    // Las otras superficies: los dos avisos y la ficha en los ocho idiomas, la casilla, el ⟳, la
+    // descripción y el README.
+    const lineas = (k) => SCRIPT.split('\n').filter((l) => new RegExp('^\\s*' + k + ": '").test(l));
+    const n = (re) => (SCRIPT.match(re) || []).length;
+    check('avitosfull y avitwitchfull en los ocho idiomas',
+      n(/\bavitosfull: '/g) === 8 && n(/\bavitwitchfull: '/g) === 8, n(/\bavitosfull: '/g) + ' / ' + n(/\bavitwitchfull: '/g));
+    const mT = lineas('mTopes');
+    check('mTopes en los ocho, distinto en cada uno, con el 15 y los 5 y 15 minutos',
+      mT.length === 8 && new Set(mT.map((l) => l.trim())).size === 8 && mT.every((l) => /15/.test(l) && /\b5\b/.test(l)),
+      String(mT.length));
+    const tA = lineas('tipAlert');
+    check('el tooltip de la casilla lo cuenta en los ocho (Twitch y el 15)', tA.length === 8 && tA.every((l) => /Twitch/.test(l) && /15/.test(l)),
+      tA.filter((l) => !/Twitch/.test(l)).map((l) => l.slice(0, 40)).join(' / '));
+    const tR = SCRIPT.split('\n').filter((l) => /\btipRefresh: '/.test(l));
+    check('el del ⟳ ya no dice que solo relea a la vista: los ocho nombran Twitch', tR.length === 8 && tR.every((l) => /Twitch/.test(l)), '');
+    const iD = lineas('infoDescriptionText');
+    check('la descripción de la ficha lo nombra en los ocho', iD.length === 8 && iD.every((l) => (l.match(/Twitch/g) || []).length >= 2), '');
+    const { w } = montar({ tos: 5, cap: 5, total: 0, under: true }); await tick(); await tick();
+    const info = w.document.querySelector('#awa-arp-widget .awa-w__btn--info'); if (info) info.click(); await tick();
+    check('«Saber más» lo pinta', /Con los avisos activados, el panel te dice cuándo llegas al tope de hoy/.test(txt(w, '#awa-arp-modal') || ''), '');
+    const readme = fs.readFileSync(__dirname + '/../README.md', 'utf8');
+    check('el README lo cuenta en los dos idiomas, aviso y privacidad',
+      /twice a day with good news: when you reach today's cap of \*\*time on site\*\* and of \*\*Twitch\*\*/.test(readme)
+      && /dos veces al día con buenas noticias: al llegar al tope de hoy de \*\*tiempo en el sitio\*\*/.test(readme)
+      && /The second is the run towards a daily cap/.test(readme) && /La segunda es la carrera hacia un tope diario/.test(readme)
+      && !/The single exception is the half hour/.test(readme) && !/La única excepción es la media hora/.test(readme), '');
+  }
+}
+
 console.log('\n' + (fail ? '✗ ' : '✓ ') + ok + ' comprobaciones pasadas, ' + fail + ' fallidas\n');
 process.exit(fail ? 1 : 0);
 }
