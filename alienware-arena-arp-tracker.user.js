@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Alienware Arena ARP Tracker
 // @namespace    http://tampermonkey.net/
-// @version      1.3.18
+// @version      1.3.19
 // @description  ARP panel for Alienware Arena. Almost everything you earn there expires —at 00:00 UTC, on Monday, when the season closes, when an event ends— and the site never says it in one place. This panel does: on any page, what you have left to do, how long you have and a warning before you lose it. It only reads, it never claims. Every line is explained in "Learn more", inside the panel, and the rest is in the repository. Eight languages.
 // @icon         data:image/png;base64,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
 // @match        https://www.alienwarearena.com/*
@@ -16,7 +16,7 @@
 (function () {
     'use strict';
 
-    const SCRIPT_VERSION = '1.3.18';
+    const SCRIPT_VERSION = '1.3.19';
 
     // ------------------------------------------------------------------
     // Idiomas
@@ -105,7 +105,7 @@
             tos: 'Time on site', twitch: 'Twitch', qDaily: 'Daily quests', qSteam: 'Steam quests',
             calendar: 'Campaign calendar', done: 'done',
             ofCap: '{v}/{c}', dailyReset: 'Day resets in {v}', weekReset: 'Steam week: {v}',
-            noData: 'Could not read the Control Center', more: 'Learn more', close: 'Close',
+            noData: 'Could not read the Control Center',
             langLabel: 'Language', auto: 'Automatic (site)', move: 'Move panel',
             refresh: 'Refresh now', tipRefresh: 'Reads everything again, ignoring the cache. On its own it refreshes every 15 minutes, but only while this tab is in view, and only once for the whole browser. With the warnings on it also re-reads in the background in two cases: the last half hour of the day, and while time on site or Twitch is climbing towards its cap.',
             alertOn: 'Warn me before the reset', tipTos: 'Simply being on the site pays ARP up to a daily cap. It resets at 00:00 UTC.',
@@ -125,7 +125,7 @@
             tipQuest: 'The page publishes only the bar’s percentage —not a single figure—; the minutes come from multiplying it by the time the quest asks for, which is written nowhere but in its description. And it is the last thing AWA knows, not the current minute: progress only counts once you close the game, and it can take up to an hour to show up —measured here, not assumed—. So if you have just been playing, less is left than this says.',
             mQuestTime: 'On a Steam quest page the bar carries no figure at all: only a width. The script turns it into minutes —the percentage times the time the quest asks for— and says how many are left. The percentage counts by the minute, so the number is the minute AWA has on file and not a rounding of ours; what it is not is the current minute, because the site takes up to an hour to see what you played and only counts a session you have closed.',
             afford: 'You can afford this', short: '{v} ARP short', tierShort: 'Needs tier {t}', soldOut: 'Sold out', bidFrom: 'Bid from {v} ARP', bidOpen: 'Auction open', bidOver: 'Auction over', bidPending: 'Not open yet', tipOpensAt: 'It opens on {d}, your local time. ', vaultOpens: '🔓 Opens {d}, your local time', aviauction: 'The Game Vault is open', bidRemind: '🔔 Remind me', bidUnremind: '🔕 Cancel reminder', tipRemind: 'Warns you when the Game Vault opens, on ANY page where the script runs — you do not have to be in the Vault. It is the same warning as the rest: a dialog you have to close, a 👽 on the tab, and a band in the panel. There is no sound: the browser refuses to play one on this site, see the script information. It does not bid for you: bidding goes through a captcha. It fires WHEN IT OPENS because what runs out first-come are the keys on the ordinary cards. For the auctions there is no rush: the site gives you 24 h to bid, the highest bid wins and not the fastest, and it locks your ARP the moment you bid — so bidding early only takes away balance you could claim a vault game with. Click again to cancel.', tipAuction: 'A blind auction is not a purchase: you place ONE bid and only the highest ones win, so the panel shows the entry price and not what it will end up costing. In the Dinoblade auction the entry was 100 ARP and the ten winning bids ran from 7,000 to 8,500. The site marks these cards as out of stock even while they are open, which is why they are read apart from the rest.',
-            mTitle: 'What this panel reads', mIntro: 'Everything here is read from the page. The script never claims, bids or enters anything: those all go through a captcha, and doing them by script is what gets accounts banned.',
+            mIntro: 'Everything here is read from the page. The script never claims, bids or enters anything: those all go through a captcha, and doing them by script is what gets accounts banned.',
             mDaily: 'Resets at 00:00 UTC: time on site, Twitch, the calendar day and the login streak. That hour comes from the site’s own code, not from a guess.',
             mQuests: 'Quests do not reset. Each one is single use with its own window: the daily ones vanish when it ends, and the Steam ones run Monday to Monday.',
             mTwitch: 'Twitch ARP needs the AWA widget active on one of the channels listed in the Control Center. As measured in September 2026, it pays one ARP every 2.5 min on Hive and Nexus, which the site advertises at double speed, and one every 5 min on the rest; the site may change it. A zero here does not prove the widget is off — it also reads zero before you watch anything. Some artifacts raise the daily cap above 15: the extra is earned by watching, at the same pace, once the 15 are in, and the line then counts against the new cap.',
@@ -150,7 +150,6 @@
             tipSimOther: 'What your log carries that is not a daily source: {n}. It starts unticked because it rarely repeats.',
             mSim: 'The Battle Pass clock opens a simulator. You tick what you do each day and it tells you whether you finish the pass before it closes, or which milestone you stop at and how much ARP a day you are short. What each milestone still needs and the ARP boosts the pass itself still gives come from its page; your pace, from the last 28 days of your ARP log, which is only requested when you open it, and once a day.',
             mPassPage: 'On the Battle Pass page, the script brings the milestone that matters into view and highlights it: the first one ready to claim, with its popup open so the button is at hand, or, if there is none, the one under way. And when you claim one, it reloads the page: the site marks it as claimed without reloading, but neither the next milestone nor the tokens catch up until the page loads again. Claiming is still up to you.',
-            mVersion: 'Version {v}',
             discord: 'Discord', tipDiscord: 'The site says Discord pays for two things — the polls and the «Arena Adventures» — and states no amount for either. The 5 here is what a day has been seen to pay; if a day pays more, this line shows it. There is no counter for it anywhere on the site, so it is read from your own ARP log, filtered to today. It only pays MONDAY TO FRIDAY: at the weekend the line goes quiet instead of asking you for something you cannot do.',
             store: 'Battle Store', storePack: '{a} ARP for {f}', storeShort: '{n} tokens short', qPass: 'Battle Pass', passNone: 'not started', passClosed: 'season over', passClaim: '{n} to claim',
             tipPassStep: 'Milestone {n} of {t}: you have {v} of the {c} ARP it asks for.', tipPassLeft: 'To finish the whole pass you need {f} more ARP.', passEnds: 'Battle Pass: {v}', storeEnds: 'Battle Store: {v}', tipPassEnds: 'When the Battle Pass ends. Until then ARP counts towards its milestones. Your tokens are NOT wiped at that point: the Battle Store opens then, for a few days.', tipStoreEnds: 'When the Battle Store closes: any tokens you have not spent are wiped then.', tipStoreHave: 'You have {n} tokens.', avistore: 'The Battle Store is closing and you have unspent tokens', storeAll: 'all bought', storeSpent: 'tokens spent', storeNone: 'not enough for any pack', tipStoreNoMore: 'The pass is over, so no more tokens can be earned: the ones you have are all there is.', tipRemindStore: 'Warns you when the Battle Store opens, on ANY page where the script runs. It is the same warning as the rest: a dialog you have to close, a 👽 on the tab and a band in the panel. It matters for the games: in Season 0 they were all gone within sixteen minutes. The ARP packs do not run out, and the panel already warns you about leftover tokens before the store closes. It does not buy anything for you. Click again to cancel.', avistoreopen: 'The Battle Store is open',
@@ -180,7 +179,7 @@
             tos: 'Tiempo en el sitio', twitch: 'Twitch', qDaily: 'Quests diarias', qSteam: 'Quests de Steam',
             calendar: 'Calendario de campaña', done: 'hecho',
             ofCap: '{v}/{c}', dailyReset: 'El día reinicia en {v}', weekReset: 'Semana de Steam: {v}',
-            noData: 'No se pudo leer el Centro de control', more: 'Saber más', close: 'Cerrar',
+            noData: 'No se pudo leer el Centro de control',
             langLabel: 'Idioma', auto: 'Automático (el del sitio)', move: 'Mover el panel',
             refresh: 'Actualizar ahora', tipRefresh: 'Vuelve a leerlo todo, saltándose la caché. Solo se refresca cada 15 minutos mientras miras esta pestaña, y una vez para todo el navegador. Con los avisos activados relee también de fondo en dos casos: la última media hora del día, y mientras el tiempo en el sitio o Twitch suben hacia su tope.',
             alertOn: 'Avisarme antes del reinicio', tipTos: 'Estar en el sitio ya paga ARP, hasta un tope diario. Se reinicia a las 00:00 UTC.',
@@ -200,7 +199,7 @@
             tipQuest: 'La página solo publica el porcentaje de la barra —ni una cifra—; los minutos salen de multiplicarlo por el tiempo que pide la quest, que no está escrito en ningún sitio más que en su descripción. Y es lo último que AWA sabe, no el minuto actual: el progreso solo cuenta cuando cierras el juego, y puede tardar hasta una hora en aparecer —medido aquí, no supuesto—. Así que si acabas de jugar, te falta menos de lo que dice.',
             mQuestTime: 'En la página de una quest de Steam la barra no lleva ni una cifra: solo un ancho. El script lo convierte en minutos —el porcentaje por el tiempo que pide la quest— y dice cuántos faltan. El porcentaje cuenta al minuto, así que el número es el minuto que AWA tiene apuntado y no un redondeo nuestro; lo que no es es el minuto actual, porque el sitio tarda hasta una hora en ver lo que jugaste y solo cuenta una sesión que hayas cerrado.',
             afford: 'Te alcanza', short: 'te faltan {v} ARP', tierShort: 'Pide nivel {t}', soldOut: 'Agotado', bidFrom: 'Puja desde {v} ARP', bidOpen: 'Subasta abierta', bidOver: 'Subasta terminada', bidPending: 'Aún no abre', tipOpensAt: 'Abre el {d}, en tu hora local. ', vaultOpens: '🔓 Abre el {d}, en tu hora local', aviauction: 'El Game Vault está abierto', bidRemind: '🔔 Avísame', bidUnremind: '🔕 No avisar', tipRemind: 'Te avisa cuando el Game Vault abra, en CUALQUIER página donde corra el script — no hace falta que estés en la Bóveda. Es el mismo aviso que el resto: un diálogo que hay que cerrar, un 👽 en la pestaña y una banda en el panel. No hay sonido: el navegador se niega a reproducirlo en este sitio, lo cuenta la información del script. No puja por ti: pujar pasa por un captcha. Salta AL ABRIR porque lo que se agota por orden de llegada son las claves de las tarjetas normales. Para las subastas no corre prisa: el sitio da 24 h para pujar, gana la puja más alta y no la más rápida, y te bloquea el ARP en cuanto pujas — así que pujar pronto solo te quita saldo para reclamar un juego de la bóveda. Vuelve a pulsar para cancelarlo.', tipAuction: 'Una subasta a ciegas no es una compra: pones UNA puja y solo ganan las más altas, así que el panel enseña la entrada y no lo que va a acabar costando. En la de Dinoblade la entrada eran 100 ARP y las diez ganadoras fueron de 7.000 a 8.500. El sitio marca estas tarjetas como agotadas incluso con la subasta abierta, y por eso se leen aparte de las demás.',
-            mTitle: 'Qué lee este panel', mIntro: 'Todo lo de aquí se lee de la página. El script no reclama, no puja y no participa en nada: todo eso pasa por un captcha, y hacerlo por script es lo que hace que baneen cuentas.',
+            mIntro: 'Todo lo de aquí se lee de la página. El script no reclama, no puja y no participa en nada: todo eso pasa por un captcha, y hacerlo por script es lo que hace que baneen cuentas.',
             mDaily: 'Se reinician a las 00:00 UTC: el tiempo en el sitio, Twitch, el día del calendario y la racha de login. Esa hora sale del código del propio sitio, no de una suposición.',
             mQuests: 'Las quests no se reinician. Cada una es de un solo uso con su ventana: las diarias desaparecen al acabarla, y las de Steam van de lunes a lunes.',
             mTwitch: 'El ARP de Twitch necesita el widget de AWA activo en uno de los canales de la lista del Centro de control. Según lo medido en septiembre de 2026, paga un ARP cada 2,5 min en Colmena (Hive) y Nexus, que el sitio anuncia al doble de velocidad, y uno cada 5 min en el resto; el sitio puede cambiarlo. Un cero aquí no demuestra que esté apagado: también marca cero antes de que veas nada. Algunos artefactos suben el tope diario por encima de 15: el extra se gana viendo, al mismo ritmo, cuando ya tienes los 15, y la línea pasa a contar contra el tope nuevo.',
@@ -225,7 +224,6 @@
             tipSimOther: 'Lo que tu registro trae sin ser una fuente de cada día: {n}. Va sin marcar porque no suele repetirse.',
             mSim: 'El reloj del pase de batalla abre un simulador. Marcas lo que haces cada día y te dice si completas el pase antes de que cierre, o en qué hito te quedas y cuánto ARP al día te falta. Lo que le falta a cada hito y los aumentos de ARP que aún da el propio pase salen de su página; tu ritmo, de los últimos 28 días de tu registro de ARP, que solo se pide al abrirlo, y una vez al día.',
             mPassPage: 'En la página del pase, el script lleva la vista al hito que toca y lo resalta: el primero por reclamar, con su ventana abierta para que tengas el botón a mano, o, si no hay ninguno, el que está en curso. Y cuando reclamas uno, recarga la página: el sitio lo marca como cobrado sin recargar, pero ni el hito siguiente ni las fichas se ponen al día hasta que se vuelve a cargar. Reclamar lo sigues haciendo tú.',
-            mVersion: 'Versión {v}',
             discord: 'Discord', tipDiscord: 'El sitio dice que Discord paga por dos cosas —las encuestas y las «Arena Adventures»— y no publica el importe de ninguna. Los 5 de aquí son lo que se ha visto pagar en un día; si un día paga más, la línea lo enseña. No hay contador para esto en ninguna parte del sitio, así que se lee de tu propio registro de ARP, filtrado a hoy. Solo paga de LUNES A VIERNES: el fin de semana la línea se calla en vez de pedirte algo que no se puede hacer.',
             store: 'Tienda de batalla', storePack: '{a} ARP por {f}', storeShort: 'faltan {n} fichas', qPass: 'Pase de batalla', passNone: 'sin empezar', passClosed: 'temporada cerrada', passClaim: '{n} por reclamar',
             tipPassStep: 'Hito {n} de {t}: llevas {v} de los {c} ARP que pide.', tipPassLeft: 'Para completar el pase entero faltan {f} ARP.', passEnds: 'Pase de batalla: {v}', storeEnds: 'Tienda de batalla: {v}', tipPassEnds: 'Cuándo termina el pase de batalla. Hasta entonces el ARP cuenta para sus hitos. Las fichas NO se borran en ese momento: es cuando abre la tienda de batalla, por unos días.', tipStoreEnds: 'Cuándo cierra la tienda de batalla: las fichas que no hayas gastado se borran entonces.', tipStoreHave: 'Tienes {n} fichas.', avistore: 'Cierra la tienda de batalla y te quedan fichas', storeAll: 'todos comprados', storeSpent: 'fichas gastadas', storeNone: 'no alcanza para ningún paquete', tipStoreNoMore: 'El pase ya terminó, así que ya no se ganan más fichas: las que tienes son las que hay.', tipRemindStore: 'Te avisa cuando abra la Tienda de Batalla, en CUALQUIER página donde corra el script. Es el mismo aviso que el resto: un diálogo que hay que cerrar, un 👽 en la pestaña y una banda en el panel. Importa por los juegos: en la Temporada 0 se agotaron todos en menos de dieciséis minutos. Los paquetes de ARP no se agotan, y de las fichas que te queden ya avisa el panel antes de que cierre la tienda. No compra nada por ti. Vuelve a pulsar para cancelarlo.', avistoreopen: 'La tienda de batalla está abierta',
@@ -255,7 +253,7 @@
             tos: 'Zeit auf der Seite', twitch: 'Twitch', qDaily: 'Tagesquests', qSteam: 'Steam-Quests',
             calendar: 'Kampagnen-Kalender', done: 'erledigt',
             ofCap: '{v}/{c}', dailyReset: 'Tag endet in {v}', weekReset: 'Steam-Woche: {v}',
-            noData: 'Control Center konnte nicht gelesen werden', more: 'Mehr erfahren', close: 'Schließen',
+            noData: 'Control Center konnte nicht gelesen werden',
             langLabel: 'Sprache', auto: 'Automatisch (Seite)', move: 'Panel verschieben',
             refresh: 'Jetzt aktualisieren', tipRefresh: 'Liest alles neu ein, am Cache vorbei. Von selbst nur alle 15 Minuten, nur solange dieser Tab sichtbar ist, und einmal für den ganzen Browser. Mit eingeschalteten Warnungen liest es in zwei Fällen auch im Hintergrund neu: in der letzten halben Stunde des Tages und solange die Zeit auf der Seite oder Twitch auf ihr Limit zusteigt.',
             alertOn: 'Vor dem Reset warnen', tipTos: 'Schon das Verweilen auf der Seite bringt ARP, bis zu einem Tageslimit. Reset um 00:00 UTC.',
@@ -275,7 +273,7 @@
             tipQuest: 'Die Seite veröffentlicht nur den Prozentwert des Balkens —keine einzige Zahl—; die Minuten ergeben sich, indem man ihn mit der von der Quest verlangten Zeit multipliziert, und die steht nirgends außer in ihrer Beschreibung. Und es ist das Letzte, was AWA weiß, nicht die aktuelle Minute: der Fortschritt zählt erst, wenn du das Spiel schließt, und kann bis zu einer Stunde brauchen, bis er auftaucht —hier gemessen, nicht vermutet—. Wenn du also gerade gespielt hast, fehlt weniger als hier steht.',
             mQuestTime: 'Auf der Seite einer Steam-Quest trägt der Balken keine einzige Zahl: nur eine Breite. Das Skript rechnet sie in Minuten um —der Prozentwert mal die von der Quest verlangte Zeit— und sagt, wie viele fehlen. Der Prozentwert zählt minutengenau, die Zahl ist also die Minute, die AWA notiert hat, und keine Rundung von uns; was sie nicht ist, ist die aktuelle Minute, denn die Seite braucht bis zu einer Stunde, um deine Spielzeit zu sehen, und zählt nur eine Sitzung, die du beendet hast.',
             afford: 'Kannst du dir leisten', short: '{v} ARP fehlen', tierShort: 'Braucht Stufe {t}', soldOut: 'Ausverkauft', bidFrom: 'Gebot ab {v} ARP', bidOpen: 'Auktion offen', bidOver: 'Auktion beendet', bidPending: 'Noch nicht offen', tipOpensAt: 'Sie öffnet am {d}, deine Ortszeit. ', vaultOpens: '🔓 Öffnet am {d}, deine Ortszeit', aviauction: 'Der Game Vault ist offen', bidRemind: '🔔 Erinnere mich', bidUnremind: '🔕 Nicht erinnern', tipRemind: 'Warnt dich, wenn der Game Vault öffnet, auf JEDER Seite, auf der das Skript läuft — du musst nicht im Vault sein. Es ist dieselbe Warnung wie die übrigen: ein Dialog, den du schließen musst, ein 👽 im Tab und ein Band im Panel. Ton gibt es keinen: der Browser spielt auf dieser Seite keinen ab, siehe Skript-Informationen. Es bietet nicht für dich: Bieten läuft über ein Captcha. Sie kommt BEIM ÖFFNEN, weil das, was nach Reihenfolge ausgeht, die Keys der normalen Karten sind. Bei den Auktionen eilt nichts: die Seite gibt dir 24 h zum Bieten, es gewinnt das höchste Gebot und nicht das schnellste, und sie sperrt dein ARP, sobald du bietest — früh zu bieten nimmt dir also nur Guthaben, mit dem du ein Vault-Spiel holen könntest. Zum Abbrechen erneut klicken.', tipAuction: 'Eine Blindauktion ist kein Kauf: du gibst EIN Gebot ab und nur die höchsten gewinnen, also zeigt das Panel den Einstieg und nicht den Endpreis. Bei Dinoblade lag der Einstieg bei 100 ARP und die zehn Gewinngebote zwischen 7.000 und 8.500. Die Seite markiert diese Karten als ausverkauft, auch solange sie offen sind — deshalb werden sie getrennt gelesen.',
-            mTitle: 'Was dieses Panel liest', mIntro: 'Alles hier wird von der Seite gelesen. Das Skript holt nichts ab, bietet nicht und nimmt an nichts teil: das läuft alles über ein Captcha, und per Skript ist es der Grund, warum Konten gesperrt werden.',
+            mIntro: 'Alles hier wird von der Seite gelesen. Das Skript holt nichts ab, bietet nicht und nimmt an nichts teil: das läuft alles über ein Captcha, und per Skript ist es der Grund, warum Konten gesperrt werden.',
             mDaily: 'Reset um 00:00 UTC: Zeit auf der Seite, Twitch, der Kalendertag und die Login-Serie. Diese Uhrzeit stammt aus dem Code der Seite, nicht aus einer Vermutung.',
             mQuests: 'Quests werden nicht zurückgesetzt. Jede ist einmalig mit eigenem Zeitfenster: Tagesquests verschwinden am Ende, Steam-Quests laufen von Montag zu Montag.',
             mTwitch: 'Twitch-ARP braucht das aktive AWA-Widget auf einem der im Control Center gelisteten Kanäle. Laut Messung vom September 2026 gibt es ein ARP alle 2,5 Min. auf Hive und Nexus, die die Seite mit doppelter Geschwindigkeit bewirbt, und eines alle 5 Min. auf den übrigen; die Seite kann das ändern. Eine Null beweist nicht, dass es aus ist — sie steht auch da, bevor du etwas ansiehst. Manche Artefakte heben das Tageslimit über 15: das Extra verdienst du durchs Zuschauen, im selben Takt, sobald die 15 da sind, und die Zeile zählt dann gegen das neue Limit.',
@@ -300,7 +298,6 @@
             tipSimOther: 'Was dein Log enthält, ohne eine tägliche Quelle zu sein: {n}. Es ist nicht angehakt, weil es sich selten wiederholt.',
             mSim: 'Die Uhr des Battle Pass öffnet einen Simulator. Du hakst ab, was du jeden Tag machst, und er sagt dir, ob du den Pass vor dem Ende abschließt oder bei welchem Meilenstein du stehen bleibst und wie viel ARP pro Tag dir fehlt. Was jedem Meilenstein noch fehlt und die ARP-Boosts, die der Pass selbst noch gibt, kommen von seiner Seite; dein Tempo aus den letzten 28 Tagen deines ARP-Logs, das nur beim Öffnen abgefragt wird, und einmal am Tag.',
             mPassPage: 'Auf der Battle-Pass-Seite holt das Skript den Meilenstein, auf den es ankommt, ins Bild und hebt ihn hervor: den ersten, der abgeholt werden kann, mit geöffnetem Fenster, damit du den Knopf zur Hand hast, oder, wenn es keinen gibt, den laufenden. Und wenn du einen abholst, lädt es die Seite neu: Die Seite markiert ihn ohne Neuladen als abgeholt, aber weder der nächste Meilenstein noch die Marken werden aktualisiert, bis sie neu geladen wird. Abholen musst du weiterhin selbst.',
-            mVersion: 'Version {v}',
             discord: 'Discord', tipDiscord: 'Laut Seite zahlt Discord für zwei Dinge — die Umfragen und die «Arena Adventures» — und nennt für keines einen Betrag. Die 5 hier sind das, was ein Tag bisher gebracht hat; bringt ein Tag mehr, zeigt die Zeile es. Einen Zähler dafür gibt es auf der Seite nirgends, also wird aus deinem eigenen ARP-Log gelesen, auf heute gefiltert. Es zahlt nur von MONTAG BIS FREITAG: am Wochenende schweigt die Zeile, statt dich um etwas Unmögliches zu bitten.',
             store: 'Battle Store', storePack: '{a} ARP für {f}', storeShort: '{n} Marken fehlen', qPass: 'Battle Pass', passNone: 'nicht gestartet', passClosed: 'Saison beendet', passClaim: '{n} abzuholen',
             tipPassStep: 'Meilenstein {n} von {t}: du hast {v} der {c} ARP, die er verlangt.', tipPassLeft: 'Bis zum Ende des ganzen Pass fehlen {f} ARP.', passEnds: 'Battle Pass: {v}', storeEnds: 'Battle Store: {v}', tipPassEnds: 'Wann der Battle Pass endet. Bis dahin zählt ARP für seine Meilensteine. Deine Marken werden dann NICHT gelöscht: genau dann öffnet der Battle Store, für ein paar Tage.', tipStoreEnds: 'Wann der Battle Store schließt: nicht ausgegebene Marken werden dann gelöscht.', tipStoreHave: 'Du hast {n} Marken.', avistore: 'Der Battle Store schließt und du hast noch Marken', storeAll: 'alle gekauft', storeSpent: 'Marken ausgegeben', storeNone: 'reicht für kein Paket', tipStoreNoMore: 'Der Pass ist vorbei, neue Marken gibt es keine mehr: die du hast, sind alle.', tipRemindStore: 'Warnt dich, wenn der Battle Store öffnet, auf JEDER Seite, auf der das Skript läuft. Es ist dieselbe Warnung wie die übrigen: ein Dialog, den du schließen musst, ein 👽 im Tab und ein Band im Panel. Wichtig ist das wegen der Spiele: in Saison 0 waren alle in weniger als sechzehn Minuten weg. Die ARP-Pakete gehen nicht aus, und vor übrigen Marken warnt das Panel schon, bevor der Store schließt. Es kauft nichts für dich. Zum Abbrechen erneut klicken.', avistoreopen: 'Der Battle Store ist offen',
@@ -330,7 +327,7 @@
             tos: 'Temps sur le site', twitch: 'Twitch', qDaily: 'Quêtes du jour', qSteam: 'Quêtes Steam',
             calendar: 'Calendrier de campagne', done: 'fait',
             ofCap: '{v}/{c}', dailyReset: 'Le jour se réinitialise dans {v}', weekReset: 'Semaine Steam : {v}',
-            noData: 'Impossible de lire le Centre de contrôle', more: 'En savoir plus', close: 'Fermer',
+            noData: 'Impossible de lire le Centre de contrôle',
             langLabel: 'Langue', auto: 'Automatique (site)', move: 'Déplacer le panneau',
             refresh: 'Actualiser maintenant', tipRefresh: 'Relit tout, sans passer par le cache. Tout seul, il ne se rafraîchit que toutes les 15 minutes, uniquement si cet onglet est visible, et une seule fois pour tout le navigateur. Avec les alertes activées, il relit aussi en arrière-plan dans deux cas : la dernière demi-heure du jour, et tant que le temps sur le site ou Twitch monte vers son plafond.',
             alertOn: 'M’avertir avant la réinitialisation', tipTos: 'Rester sur le site rapporte déjà de l’ARP, jusqu’à un plafond quotidien. Remise à zéro à 00:00 UTC.',
@@ -350,7 +347,7 @@
             tipQuest: 'La page ne publie que le pourcentage de la barre —pas un seul chiffre— ; les minutes viennent de sa multiplication par le temps demandé par la quête, qui n’est écrit nulle part ailleurs que dans sa description. Et c’est la dernière chose que AWA sait, pas la minute actuelle : la progression ne compte qu’une fois le jeu fermé, et peut mettre jusqu’à une heure à apparaître —mesuré ici, pas supposé—. Donc si tu viens de jouer, il t’en manque moins que ce qui est affiché.',
             mQuestTime: 'Sur la page d’une quête Steam, la barre ne porte aucun chiffre : seulement une largeur. Le script la convertit en minutes —le pourcentage multiplié par le temps demandé par la quête— et dit combien il en manque. Le pourcentage compte à la minute, donc le nombre est la minute qu’AWA a notée et non un arrondi de notre part ; ce qu’il n’est pas, c’est la minute actuelle, car le site met jusqu’à une heure à voir ce que tu as joué et ne compte qu’une session que tu as fermée.',
             afford: 'Tu peux te le permettre', short: 'il manque {v} ARP', tierShort: 'Demande le niveau {t}', soldOut: 'Épuisé', bidFrom: 'Enchère dès {v} ARP', bidOpen: 'Enchère ouverte', bidOver: 'Enchère terminée', bidPending: 'Pas encore ouverte', tipOpensAt: 'Elle ouvre le {d}, à ton heure locale. ', vaultOpens: '🔓 Ouvre le {d}, à ton heure locale', aviauction: 'Le Game Vault est ouvert', bidRemind: '🔔 Préviens-moi', bidUnremind: '🔕 Annuler le rappel', tipRemind: 'Te prévient quand le Game Vault ouvre, sur N’IMPORTE QUELLE page où le script tourne — tu n’as pas besoin d’être dans le Vault. C’est la même alerte que les autres : une boîte de dialogue à fermer, un 👽 sur l’onglet et un bandeau dans le panneau. Il n’y a pas de son : le navigateur refuse d’en jouer sur ce site, voir les informations du script. Il n’enchérit pas à ta place : enchérir passe par un captcha. Elle arrive À L’OUVERTURE parce que ce qui part dans l’ordre d’arrivée, ce sont les clés des cartes ordinaires. Pour les enchères rien ne presse : le site donne 24 h pour enchérir, c’est l’enchère la plus haute qui gagne et non la plus rapide, et il bloque ton ARP dès que tu enchéris — enchérir tôt ne fait donc que te retirer du solde pour réclamer un jeu du Vault. Clique à nouveau pour annuler.', tipAuction: 'Une enchère à l’aveugle n’est pas un achat : tu poses UNE enchère et seules les plus hautes gagnent, donc le panneau affiche l’entrée et non le prix final. Pour Dinoblade l’entrée était à 100 ARP et les dix enchères gagnantes allaient de 7 000 à 8 500. Le site marque ces cartes comme épuisées même quand elles sont ouvertes ; c’est pourquoi elles sont lues à part.',
-            mTitle: 'Ce que lit ce panneau', mIntro: 'Tout ici est lu depuis la page. Le script ne récupère rien, n’enchérit pas et ne participe à rien : tout cela passe par un captcha, et le faire par script est ce qui fait bannir des comptes.',
+            mIntro: 'Tout ici est lu depuis la page. Le script ne récupère rien, n’enchérit pas et ne participe à rien : tout cela passe par un captcha, et le faire par script est ce qui fait bannir des comptes.',
             mDaily: 'Réinitialisation à 00:00 UTC : temps sur le site, Twitch, le jour du calendrier et la série de connexions. Cette heure vient du code du site, pas d’une supposition.',
             mQuests: 'Les quêtes ne se réinitialisent pas. Chacune est à usage unique avec sa fenêtre : celles du jour disparaissent à la fin, celles de Steam vont de lundi à lundi.',
             mTwitch: 'L’ARP Twitch exige le widget AWA actif sur l’une des chaînes listées dans le Centre de contrôle. D’après les mesures de septembre 2026, il verse un ARP toutes les 2,5 min sur Hive et Nexus, que le site annonce à vitesse double, et un toutes les 5 min sur le reste ; le site peut le changer. Un zéro ne prouve pas qu’il est éteint : il affiche zéro aussi avant que tu ne regardes quoi que ce soit. Certains artefacts relèvent le plafond quotidien au-delà de 15 : le bonus se gagne en regardant, au même rythme, une fois les 15 acquis, et la ligne compte alors sur le nouveau plafond.',
@@ -375,7 +372,6 @@
             tipSimOther: 'Ce que ton journal contient sans être une source quotidienne : {n}. Ce n’est pas coché parce que ça se répète rarement.',
             mSim: 'L’horloge du pass de combat ouvre un simulateur. Tu coches ce que tu fais chaque jour et il te dit si tu termines le pass avant la fin, ou à quel palier tu t’arrêtes et combien d’ARP par jour il te manque. Ce qu’il manque à chaque palier et les boosts d’ARP que le pass donne encore viennent de sa page ; ton rythme, des 28 derniers jours de ton journal d’ARP, demandés seulement quand tu l’ouvres, et une fois par jour.',
             mPassPage: 'Sur la page du pass de combat, le script amène à l’écran le palier qui compte et le met en évidence : le premier à récupérer, avec sa fenêtre ouverte pour que tu aies le bouton sous la main, ou, s’il n’y en a aucun, celui en cours. Et quand tu en récupères un, il recharge la page : le site le marque comme récupéré sans recharger, mais ni le palier suivant ni les jetons ne se mettent à jour avant le rechargement. Récupérer reste ton affaire.',
-            mVersion: 'Version {v}',
             discord: 'Discord', tipDiscord: 'Le site dit que Discord paie pour deux choses — les sondages et les «Arena Adventures» — et n’annonce le montant d’aucune. Le 5 ici est ce qu’une journée a rapporté jusqu’ici ; si une journée rapporte plus, la ligne l’affiche. Il n’y a de compteur pour ça nulle part sur le site, donc c’est lu depuis ton propre journal d’ARP, filtré sur aujourd’hui. Ça ne paie que du LUNDI AU VENDREDI : le week-end, la ligne se tait au lieu de te demander l’impossible.',
             store: 'Boutique de combat', storePack: '{a} ARP pour {f}', storeShort: 'il manque {n} jetons', qPass: 'Pass de combat', passNone: 'pas démarré', passClosed: 'saison terminée', passClaim: '{n} à récupérer',
             tipPassStep: 'Palier {n} sur {t} : tu as {v} des {c} ARP qu’il demande.', tipPassLeft: 'Pour terminer tout le pass, il manque {f} ARP.', passEnds: 'Pass de combat : {v}', storeEnds: 'Boutique de combat : {v}', tipPassEnds: 'La fin du pass de combat. Jusque-là, l’ARP compte pour ses paliers. Tes jetons ne sont PAS effacés à ce moment : c’est là que la boutique de combat ouvre, pour quelques jours.', tipStoreEnds: 'La fermeture de la boutique de combat : les jetons non dépensés sont alors effacés.', tipStoreHave: 'Tu as {n} jetons.', avistore: 'La boutique de combat ferme et il te reste des jetons', storeAll: 'tous achetés', storeSpent: 'jetons dépensés', storeNone: 'aucun lot à ta portée', tipStoreNoMore: 'Le pass est terminé, on ne gagne donc plus de jetons : ceux que tu as sont les derniers.', tipRemindStore: 'Te prévient quand la boutique de combat ouvre, sur N’IMPORTE QUELLE page où le script tourne. C’est la même alerte que les autres : une boîte de dialogue à fermer, un 👽 sur l’onglet et un bandeau dans le panneau. C’est pour les jeux : lors de la Saison 0, ils sont tous partis en moins de seize minutes. Les lots d’ARP ne s’épuisent pas, et le panneau t’avertit déjà des jetons restants avant la fermeture. Il n’achète rien à ta place. Clique à nouveau pour annuler.', avistoreopen: 'La boutique de combat est ouverte',
@@ -405,7 +401,7 @@
             tos: 'Tempo no site', twitch: 'Twitch', qDaily: 'Missões diárias', qSteam: 'Missões de Steam',
             calendar: 'Calendário de campanha', done: 'feito',
             ofCap: '{v}/{c}', dailyReset: 'O dia reinicia em {v}', weekReset: 'Semana de Steam: {v}',
-            noData: 'Não foi possível ler o Centro de controlo', more: 'Saber mais', close: 'Fechar',
+            noData: 'Não foi possível ler o Centro de controlo',
             langLabel: 'Idioma', auto: 'Automático (do site)', move: 'Mover o painel',
             refresh: 'Atualizar agora', tipRefresh: 'Volta a ler tudo, ignorando a cache. Sozinho só se atualiza a cada 15 minutos, apenas enquanto olhas para este separador, e uma vez para todo o navegador. Com os avisos ligados também volta a ler em segundo plano em dois casos: na última meia hora do dia, e enquanto o tempo no site ou o Twitch sobem até ao limite.',
             alertOn: 'Avisar-me antes do reinício', tipTos: 'Estar no site já dá ARP, até um limite diário. Reinicia às 00:00 UTC.',
@@ -425,7 +421,7 @@
             tipQuest: 'A página só publica a percentagem da barra —nem um número—; os minutos saem de multiplicá-la pelo tempo que a quest pede, que não está escrito em nenhum sítio além da sua descrição. E é o último que a AWA sabe, não o minuto atual: o progresso só conta quando fechas o jogo, e pode levar até uma hora a aparecer —medido aqui, não suposto—. Portanto, se acabaste de jogar, falta-te menos do que diz.',
             mQuestTime: 'Na página de uma quest de Steam a barra não traz um único número: só uma largura. O script converte-a em minutos —a percentagem pelo tempo que a quest pede— e diz quantos faltam. A percentagem conta ao minuto, por isso o valor é o minuto que a AWA tem apontado e não um arredondamento nosso; o que não é é o minuto atual, porque o site leva até uma hora a ver o que jogaste e só conta uma sessão que tenhas fechado.',
             afford: 'Dá-te para isto', short: 'faltam-te {v} ARP', tierShort: 'Pede nível {t}', soldOut: 'Esgotado', bidFrom: 'Licitação desde {v} ARP', bidOpen: 'Leilão aberto', bidOver: 'Leilão terminado', bidPending: 'Ainda não abriu', tipOpensAt: 'Abre a {d}, na tua hora local. ', vaultOpens: '🔓 Abre a {d}, na tua hora local', aviauction: 'O Cofre está aberto', bidRemind: '🔔 Avisa-me', bidUnremind: '🔕 Não avisar', tipRemind: 'Avisa-te quando o Cofre abrir, em QUALQUER página onde o script corra — não precisas de estar no Cofre. É o mesmo aviso que os outros: uma caixa de diálogo que tens de fechar, um 👽 no separador e uma faixa no painel. Não há som: o navegador recusa-se a tocá-lo neste site, di-lo a informação do script. Não licita por ti: licitar passa por um captcha. Salta AO ABRIR porque o que se esgota por ordem de chegada são as chaves dos cartões normais. Para os leilões não há pressa: o site dá 24 h para licitar, ganha a licitação mais alta e não a mais rápida, e bloqueia o teu ARP assim que licitas — por isso licitar cedo só te tira saldo para reclamar um jogo do Cofre. Prime outra vez para cancelar.', tipAuction: 'Um leilão às cegas não é uma compra: fazes UMA licitação e só as mais altas ganham, por isso o painel mostra a entrada e não o que vai acabar por custar. No de Dinoblade a entrada eram 100 ARP e as dez vencedoras foram de 7.000 a 8.500. O site marca estas cartas como esgotadas mesmo com o leilão aberto, e por isso são lidas à parte.',
-            mTitle: 'O que este painel lê', mIntro: 'Tudo aqui é lido da página. O script não reclama, não licita e não participa em nada: isso passa todo por um captcha, e fazê-lo por script é o que faz banir contas.',
+            mIntro: 'Tudo aqui é lido da página. O script não reclama, não licita e não participa em nada: isso passa todo por um captcha, e fazê-lo por script é o que faz banir contas.',
             mDaily: 'Reiniciam às 00:00 UTC: o tempo no site, o Twitch, o dia do calendário e a sequência de login. Essa hora vem do código do próprio site, não de um palpite.',
             mQuests: 'As missões não reiniciam. Cada uma é de uso único com a sua janela: as diárias desaparecem no fim, e as de Steam vão de segunda a segunda.',
             mTwitch: 'O ARP do Twitch precisa do widget da AWA ativo num dos canais da lista do Centro de controlo. Segundo o medido em setembro de 2026, paga um ARP a cada 2,5 min em Hive e Nexus, que o site anuncia a velocidade dupla, e um a cada 5 min no resto; o site pode mudá-lo. Um zero aqui não prova que esteja desligado: também marca zero antes de veres algo. Alguns artefactos sobem o limite diário acima de 15: o extra ganha-se a ver, ao mesmo ritmo, quando já tens os 15, e a linha passa a contar sobre o novo limite.',
@@ -450,7 +446,6 @@
             tipSimOther: 'O que o teu registo traz sem ser uma fonte diária: {n}. Fica por marcar porque raramente se repete.',
             mSim: 'O relógio do passe de batalha abre um simulador. Marcas o que fazes todos os dias e ele diz-te se completas o passe antes de fechar, ou em que marco ficas e quanto ARP por dia te falta. O que falta a cada marco e os aumentos de ARP que o próprio passe ainda dá saem da página dele; o teu ritmo, dos últimos 28 dias do teu registo de ARP, que só é pedido quando o abres, e uma vez por dia.',
             mPassPage: 'Na página do passe, o script leva a vista ao marco que interessa e destaca-o: o primeiro a reclamar, com a janela aberta para teres o botão à mão, ou, se não houver nenhum, o que está em curso. E quando reclamas um, recarrega a página: o site marca-o como reclamado sem recarregar, mas nem o marco seguinte nem as fichas se atualizam até a página voltar a carregar. Reclamar continua a ser contigo.',
-            mVersion: 'Versão {v}',
             discord: 'Discord', tipDiscord: 'O site diz que o Discord paga por duas coisas —os inquéritos e as «Arena Adventures»— e não publica o valor de nenhuma. Os 5 daqui são o que se viu um dia pagar; se um dia pagar mais, a linha mostra-o. Não há contador para isto em lado nenhum do site, por isso lê-se do teu próprio registo de ARP, filtrado a hoje. Só paga de SEGUNDA A SEXTA: ao fim de semana a linha cala-se em vez de te pedir algo que não dá para fazer.',
             store: 'Loja de batalha', storePack: '{a} ARP por {f}', storeShort: 'faltam {n} fichas', qPass: 'Passe de batalha', passNone: 'por começar', passClosed: 'temporada fechada', passClaim: '{n} a reclamar',
             tipPassStep: 'Marco {n} de {t}: levas {v} dos {c} ARP que pede.', tipPassLeft: 'Para completar o passe inteiro faltam {f} ARP.', passEnds: 'Passe de batalha: {v}', storeEnds: 'Loja de batalha: {v}', tipPassEnds: 'Quando acaba o passe de batalha. Até lá o ARP conta para os seus marcos. As fichas NÃO são apagadas nesse momento: é quando abre a loja de batalha, por alguns dias.', tipStoreEnds: 'Quando fecha a loja de batalha: as fichas que não gastaste são apagadas nessa altura.', tipStoreHave: 'Tens {n} fichas.', avistore: 'A loja de batalha vai fechar e ainda tens fichas', storeAll: 'todos comprados', storeSpent: 'fichas gastas', storeNone: 'não chega para nenhum pacote', tipStoreNoMore: 'O passe já acabou, por isso já não se ganham mais fichas: as que tens são as que há.', tipRemindStore: 'Avisa-te quando a loja de batalha abrir, em QUALQUER página onde o script corra. É o mesmo aviso que os outros: uma caixa de diálogo que tens de fechar, um 👽 no separador e uma faixa no painel. Importa pelos jogos: na Temporada 0 esgotaram todos em menos de dezasseis minutos. Os pacotes de ARP não esgotam, e das fichas que sobrarem o painel já avisa antes de a loja fechar. Não compra nada por ti. Prime outra vez para cancelar.', avistoreopen: 'A loja de batalha está aberta',
@@ -480,7 +475,7 @@
             tos: 'Tempo no site', twitch: 'Twitch', qDaily: 'Missões diárias', qSteam: 'Missões da Steam',
             calendar: 'Calendário de campanha', done: 'feito',
             ofCap: '{v}/{c}', dailyReset: 'O dia reinicia em {v}', weekReset: 'Semana da Steam: {v}',
-            noData: 'Não foi possível ler o Centro de controle', more: 'Saiba mais', close: 'Fechar',
+            noData: 'Não foi possível ler o Centro de controle',
             langLabel: 'Idioma', auto: 'Automático (do site)', move: 'Mover o painel',
             refresh: 'Atualizar agora', tipRefresh: 'Lê tudo de novo, ignorando o cache. Sozinho só se atualiza a cada 15 minutos, apenas enquanto você olha para esta aba, e uma vez para o navegador inteiro. Com os avisos ligados, ele também lê de novo em segundo plano em dois casos: na última meia hora do dia, e enquanto o tempo no site ou a Twitch sobem até o limite.',
             alertOn: 'Me avisar antes do reset', tipTos: 'Só ficar no site já rende ARP, até um limite diário. Reseta às 00:00 UTC.',
@@ -500,7 +495,7 @@
             tipQuest: 'A página só publica a porcentagem da barra —nem um número—; os minutos saem de multiplicá-la pelo tempo que a quest pede, que não está escrito em nenhum lugar além da descrição dela. E é o último que a AWA sabe, não o minuto atual: o progresso só conta quando você fecha o jogo, e pode levar até uma hora para aparecer —medido aqui, não suposto—. Então, se você acabou de jogar, falta menos do que diz aqui.',
             mQuestTime: 'Na página de uma quest da Steam a barra não traz um único número: só uma largura. O script converte isso em minutos —a porcentagem pelo tempo que a quest pede— e diz quantos faltam. A porcentagem conta por minuto, então o valor é o minuto que a AWA tem anotado e não um arredondamento nosso; o que ele não é é o minuto atual, porque o site leva até uma hora para ver o que você jogou e só conta uma sessão que você fechou.',
             afford: 'Dá para você', short: 'faltam {v} ARP', tierShort: 'Exige nível {t}', soldOut: 'Esgotado', bidFrom: 'Lance a partir de {v} ARP', bidOpen: 'Leilão aberto', bidOver: 'Leilão encerrado', bidPending: 'Ainda não abriu', tipOpensAt: 'Abre em {d}, no seu horário local. ', vaultOpens: '🔓 Abre em {d}, no seu horário local', aviauction: 'O Cofre está aberto', bidRemind: '🔔 Me avise', bidUnremind: '🔕 Não avisar', tipRemind: 'Te avisa quando o Cofre abrir, em QUALQUER página onde o script rodar — você não precisa estar no Cofre. É o mesmo aviso dos outros: uma caixa de diálogo que você precisa fechar, um 👽 na aba e uma faixa no painel. Não tem som: o navegador se recusa a tocar um neste site, as informações do script explicam. Ele não dá lance por você: dar lance passa por captcha. Dispara AO ABRIR porque o que acaba por ordem de chegada são as chaves dos cards normais. Para os leilões não tem pressa: o site dá 24 h para dar lance, ganha o lance mais alto e não o mais rápido, e bloqueia seu ARP assim que você dá o lance — então dar lance cedo só tira saldo que você usaria para resgatar um jogo do Cofre. Clique de novo para cancelar.', tipAuction: 'Um leilão às cegas não é uma compra: você dá UM lance e só os mais altos ganham, então o painel mostra o lance de entrada e não o que vai custar no fim. No do Dinoblade a entrada era 100 ARP e os dez lances vencedores ficaram entre 7.000 e 8.500. O site marca esses cards como esgotados mesmo com o leilão aberto, e é por isso que eles são lidos separados dos outros.',
-            mTitle: 'O que este painel lê', mIntro: 'Tudo aqui é lido da página. O script não resgata, não dá lances e não participa de nada: isso tudo passa por captcha, e fazer por script é o que faz banir contas.',
+            mIntro: 'Tudo aqui é lido da página. O script não resgata, não dá lances e não participa de nada: isso tudo passa por captcha, e fazer por script é o que faz banir contas.',
             mDaily: 'Resetam às 00:00 UTC: tempo no site, Twitch, o dia do calendário e a sequência de login. Esse horário vem do código do próprio site, não de um chute.',
             mQuests: 'As missões não resetam. Cada uma é de uso único com a sua janela: as diárias desaparecem no fim, e as da Steam vão de segunda a segunda.',
             mTwitch: 'O ARP da Twitch precisa do widget da AWA ativo num dos canais da lista do Centro de controle. Segundo o medido em setembro de 2026, paga um ARP a cada 2,5 min em Hive e Nexus, que o site anuncia com velocidade dobrada, e um a cada 5 min no resto; o site pode mudar isso. Um zero aqui não prova que ele está desligado: também marca zero antes de você assistir nada. Alguns artefatos aumentam o limite diário acima de 15: o extra se ganha assistindo, no mesmo ritmo, quando você já tem os 15, e a linha passa a contar sobre o novo limite.',
@@ -525,7 +520,6 @@
             tipSimOther: 'O que seu registro traz sem ser uma fonte diária: {n}. Fica desmarcado porque raramente se repete.',
             mSim: 'O relógio do passe de batalha abre um simulador. Você marca o que faz todo dia e ele diz se você completa o passe antes de fechar, ou em que marco você para e quanto ARP por dia falta. O que falta em cada marco e os aumentos de ARP que o próprio passe ainda dá saem da página dele; o seu ritmo, dos últimos 28 dias do seu registro de ARP, que só é pedido quando você o abre, e uma vez por dia.',
             mPassPage: 'Na página do passe, o script leva a tela até o marco que importa e o destaca: o primeiro para resgatar, com a janela aberta para você ter o botão à mão, ou, se não houver nenhum, o que está em andamento. E quando você resgata um, ele recarrega a página: o site o marca como resgatado sem recarregar, mas nem o marco seguinte nem as fichas se atualizam até a página carregar de novo. Resgatar continua sendo com você.',
-            mVersion: 'Versão {v}',
             discord: 'Discord', tipDiscord: 'O site diz que o Discord paga por duas coisas —as enquetes e as «Arena Adventures»— e não informa o valor de nenhuma. Os 5 daqui são o que já se viu um dia pagar; se um dia pagar mais, a linha mostra. Não existe contador para isso em lugar nenhum do site, então é lido do seu próprio registro de ARP, filtrado para hoje. Só paga de SEGUNDA A SEXTA: no fim de semana a linha se cala em vez de pedir algo que não dá para fazer.',
             store: 'Loja de batalha', storePack: '{a} ARP por {f}', storeShort: 'faltam {n} fichas', qPass: 'Passe de batalha', passNone: 'não iniciado', passClosed: 'temporada encerrada', passClaim: '{n} para resgatar',
             tipPassStep: 'Marco {n} de {t}: você tem {v} dos {c} ARP que ele pede.', tipPassLeft: 'Para completar o passe inteiro faltam {f} ARP.', passEnds: 'Passe de batalha: {v}', storeEnds: 'Loja de batalha: {v}', tipPassEnds: 'Quando o passe de batalha acaba. Até lá o ARP conta para os marcos dele. As fichas NÃO são apagadas nesse momento: é quando a loja de batalha abre, por alguns dias.', tipStoreEnds: 'Quando a loja de batalha fecha: as fichas que você não gastou são apagadas nessa hora.', tipStoreHave: 'Você tem {n} fichas.', avistore: 'A loja de batalha vai fechar e você ainda tem fichas', storeAll: 'todos comprados', storeSpent: 'fichas gastas', storeNone: 'não dá para nenhum pacote', tipStoreNoMore: 'O passe já acabou, então não dá mais para ganhar fichas: as que você tem são as últimas.', tipRemindStore: 'Te avisa quando a loja de batalha abrir, em QUALQUER página onde o script rodar. É o mesmo aviso dos outros: uma caixa de diálogo que você precisa fechar, um 👽 na aba e uma faixa no painel. Importa por causa dos jogos: na Temporada 0 esgotaram todos em menos de dezesseis minutos. Os pacotes de ARP não esgotam, e das fichas que sobrarem o painel já avisa antes de a loja fechar. Ele não compra nada por você. Clique de novo para cancelar.', avistoreopen: 'A loja de batalha está aberta',
@@ -555,7 +549,7 @@
             tos: '在站时间', twitch: 'Twitch', qDaily: '每日任务', qSteam: 'Steam 任务',
             calendar: '活动日历', done: '已完成',
             ofCap: '{v}/{c}', dailyReset: '本日将在 {v} 后重置', weekReset: 'Steam 周期：{v}',
-            noData: '无法读取控制中心', more: '了解更多', close: '关闭',
+            noData: '无法读取控制中心',
             langLabel: '语言', auto: '自动（跟随站点）', move: '移动面板',
             refresh: '立即刷新', tipRefresh: '忽略缓存，重新读取全部数据。它自己只在这个标签页可见时每 15 分钟刷新一次，且整个浏览器只刷新一次。开启提醒时，它在两种情况下也会在后台重新读取：当天最后半小时，以及在站时间或 Twitch 正在朝上限增长时。',
             alertOn: '重置前提醒我', tipTos: '仅停留在站点就能获得 ARP，但有每日上限，于 UTC 00:00 重置。',
@@ -575,7 +569,7 @@
             tipQuest: '页面只公布进度条的百分比，一个数字都没有；分钟数是用它乘以任务要求的时长算出来的，而那个时长只写在任务说明里。而且这是 AWA 最后知道的情况，不是当前这一分钟：只有关闭游戏后进度才计入，并且最多要一小时才会出现——这是实测，不是推测。所以如果你刚玩过，实际还差的比这里显示的更少。',
             mQuestTime: '在 Steam 任务页面上，进度条没有任何数字，只有一个宽度。脚本把它换算成分钟——百分比乘以任务要求的时长——并说出还差多少。百分比是按分钟计的，所以这个数字就是 AWA 记录的那一分钟，不是我们四舍五入的；但它不是当前这一分钟，因为网站最多要一小时才能看到你玩了多久，而且只统计你已经关闭的那一次游戏。',
             afford: '你买得起', short: '还差 {v} ARP', tierShort: '需要等级 {t}', soldOut: '已售完', bidFrom: '起拍 {v} ARP', bidOpen: '竞拍进行中', bidOver: '竞拍已结束', bidPending: '尚未开始', tipOpensAt: '将于 {d}（你的本地时间）开始。', vaultOpens: '🔓 {d}开放（你的本地时间）', aviauction: '宝库已开放', bidRemind: '🔔 提醒我', bidUnremind: '🔕 取消提醒', tipRemind: '宝库开放时会提醒你，在脚本运行的任何页面上都可以——你不必待在宝库里。提醒方式和其他的一样：一个必须关闭的对话框、标签页上的 👽，以及面板上的一条横幅。没有声音：浏览器在这个站点上拒绝播放，脚本信息里有说明。它不会替你出价：出价要过验证码。它在开放的那一刻提醒，因为按先到先得消耗的是普通卡片的密钥。竞拍则不必着急：站点给你 24 小时出价，赢的是最高价而不是最快的，而且你一出价它就锁住你的 ARP——所以早出价只会占用你本可以用来领取宝库游戏的余额。再点一次即可取消。', tipAuction: '盲拍不是购买：你只出一次价，只有最高的几个才中标，所以面板显示的是起拍价，而不是最终成交价。Dinoblade 那场起拍 100 ARP，十个中标价在 7,000 到 8,500 之间。即使竞拍还开着，站点也把这些卡片标成已售完，所以它们要跟其他卡片分开读。',
-            mTitle: '这个面板读取什么', mIntro: '这里的一切都从页面读取。脚本不会领取、不会出价、也不会参与任何活动：这些都要过验证码，用脚本去做正是账号被封的原因。',
+            mIntro: '这里的一切都从页面读取。脚本不会领取、不会出价、也不会参与任何活动：这些都要过验证码，用脚本去做正是账号被封的原因。',
             mDaily: 'UTC 00:00 重置：在站时间、Twitch、日历当天和登录连续天数。这个时间点来自站点自己的代码，不是猜测。',
             mQuests: '任务不会重置。每个任务都是一次性的，各有窗口：每日任务结束即消失，Steam 任务从周一到周一。',
             mTwitch: 'Twitch 的 ARP 需要在控制中心列出的某个频道上启用 AWA 小组件。按 2026 年 9 月的实测，Hive 和 Nexus（站点标明双倍速度）每 2.5 分钟 1 点，其他频道每 5 分钟 1 点；站点可能会调整。这里显示 0 并不证明小组件关闭 — 你还没看任何直播时也是 0。某些神器会把每日上限提高到 15 以上：额外部分在拿满 15 之后继续靠观看获得，速度不变，之后这一行按新的上限计算。',
@@ -600,7 +594,6 @@
             tipSimOther: '你的记录里有、但不是每日来源的：{n}。默认不勾选，因为它很少重复。',
             mSim: '战斗通行证的倒计时会打开一个模拟器。勾选你每天做的事，它会告诉你能否在结束前走完通行证，或者会停在哪个里程碑、每天还差多少 ARP。每个里程碑还差多少、通行证本身还会给的 ARP 加成，都来自它的页面；你的节奏来自你 ARP 记录的最近 28 天，只在你打开它时读取，每天一次。',
             mPassPage: '在通行证页面上，脚本会把该处理的里程碑带到视野中并高亮：第一个待领取的，并打开它的窗口，让领取按钮就在手边；如果没有，就是进行中的那个。你领取一个之后，它会重新加载页面：站点会在不刷新的情况下把它标为已领取，但下一个里程碑和代币要等页面重新加载才会更新。领取仍然由你来点。',
-            mVersion: '版本 {v}',
             discord: 'Discord', tipDiscord: '站点说 Discord 有两件事给 ARP——投票和「Arena Adventures」——但两者都没公布金额。这里的 5 是目前见过的一天所得；若某天给得更多，这一行会照实显示。站点上任何地方都没有它的计数器，所以是从你自己的 ARP 记录里读的，按今天过滤。它只在周一至周五发放：周末这一行会安静下来，而不是要求你做不到的事。',
             store: '战斗商店', storePack: '{f} 换 {a} ARP', storeShort: '还差 {n} 代币', qPass: '战斗通行证', passNone: '尚未开始', passClosed: '赛季已结束', passClaim: '{n} 待领取',
             tipPassStep: '里程碑 {n}/{t}：已有 {v} ARP，需要 {c} ARP。', tipPassLeft: '要完成整个通行证还差 {f} ARP。', passEnds: '战斗通行证：{v}', storeEnds: '战斗商店：{v}', tipPassEnds: '战斗通行证结束的时间。在此之前 ARP 计入它的里程碑。代币不会在这时清空：战斗商店正是这时开放，持续几天。', tipStoreEnds: '战斗商店关闭的时间：届时未花掉的代币会被清空。', tipStoreHave: '你有 {n} 个代币。', avistore: '战斗商店即将关闭，你还有代币没花', storeAll: '全部已购买', storeSpent: '代币已用完', storeNone: '不够买任何礼包', tipStoreNoMore: '通行证已经结束，不会再获得代币：你现有的就是全部。', tipRemindStore: '战斗商店开放时会提醒你，在脚本运行的任何页面上都可以。提醒方式和其他的一样：一个必须关闭的对话框、标签页上的 👽，以及面板上的一条横幅。这是为了游戏：第 0 赛季的游戏在十六分钟内就全部售完了。ARP 礼包不会售罄，剩余代币的事面板会在商店关闭前提醒你。它不会替你购买。再点一次即可取消。', avistoreopen: '战斗商店已开放',
@@ -630,7 +623,7 @@
             tos: 'साइट पर समय', twitch: 'Twitch', qDaily: 'दैनिक क्वेस्ट', qSteam: 'Steam क्वेस्ट',
             calendar: 'कैंपेन कैलेंडर', done: 'हो गया',
             ofCap: '{v}/{c}', dailyReset: 'दिन {v} में रीसेट होगा', weekReset: 'Steam सप्ताह: {v}',
-            noData: 'कंट्रोल सेंटर पढ़ा नहीं जा सका', more: 'और जानें', close: 'बंद करें',
+            noData: 'कंट्रोल सेंटर पढ़ा नहीं जा सका',
             langLabel: 'भाषा', auto: 'स्वचालित (साइट के अनुसार)', move: 'पैनल हटाएँ',
             refresh: 'अभी ताज़ा करें', tipRefresh: 'कैश को छोड़कर सब कुछ दोबारा पढ़ता है। अपने आप यह हर 15 मिनट में ही ताज़ा होता है, वह भी तभी जब यह टैब सामने हो, और पूरे ब्राउज़र के लिए एक ही बार। चेतावनियाँ चालू हों तो यह दो मामलों में पृष्ठभूमि में भी दोबारा पढ़ता है: दिन का आखिरी आधा घंटा, और जब साइट पर समय या Twitch अपनी सीमा की ओर बढ़ रहे हों।',
             alertOn: 'रीसेट से पहले सूचित करें', tipTos: 'साइट पर बने रहने से ही ARP मिलता है, एक दैनिक सीमा तक। यह 00:00 UTC पर रीसेट होता है।',
@@ -650,7 +643,7 @@
             tipQuest: 'पेज सिर्य़ बार का प्रतिशत छापता है —एक भी संख्या नहीं—; मिनट उसे क्वेस्ट के माँगे गए समय से गुणा करके निकलते हैं, और वह समय उसके विवरण के सिवा कहीं नहीं लिखा होता। और यह AWA को आखिरी बार पता चला हाल है, अभी का मिनट नहीं: प्रगति तभी गिनी जाती है जब आप खेल बंद करते हैं, और दिखने में एक घंटे तक लग सकता है —यहाँ मापा गया, माना हुआ नहीं—। तो अगर आप अभी खेलकर आए हैं, दिखाए से कम बाकी है।',
             mQuestTime: 'Steam क्वेस्ट के पेज पर बार में एक भी संख्या नहीं होती: सिर्य़ एक चौड़ाई। स्क्रिप्ट उसे मिनटों में बदलती है —प्रतिशत गुणा क्वेस्ट का माँगा गया समय— और बताती है कि कितने बाकी हैं। प्रतिशत मिनट-दर-मिनट गिना जाता है, इसलिए यह संख्या वही मिनट है जो AWA ने दर्ज किया है, हमारा कोई गोल किया हुआ अनुमान नहीं; जो यह नहीं है वह है अभी का मिनट, क्योंकि साइट को आपका खेला हुआ समय देखने में एक घंटे तक लग सकता है और वह सिर्य़ उसी सेशन को गिनती है जिसे आपने बंद कर दिया हो।',
             afford: 'आप ले सकते हैं', short: '{v} ARP कम हैं', tierShort: 'स्तर {t} चाहिए', soldOut: 'खत्म', bidFrom: 'बोली {v} ARP से', bidOpen: 'नीलामी चालू', bidOver: 'नीलामी समाप्त', bidPending: 'अभी शुरू नहीं हुई', tipOpensAt: 'यह {d} को खुलेगी, आपके स्थानीय समय के अनुसार। ', vaultOpens: '🔓 {d} को खुलेगा, आपके स्थानीय समय के अनुसार', aviauction: 'Game Vault खुल गया है', bidRemind: '🔔 मुझे बताएँ', bidUnremind: '🔕 याद न दिलाएँ', tipRemind: 'Game Vault खुलते ही आपको बता देगा, हर उस पेज पर जहाँ स्क्रिप्ट चलती है — वॉल्ट में होना ज़रूरी नहीं। चेतावनी बाकियों जैसी ही है: एक डायलॉग जिसे बंद करना पड़ता है, टैब पर 👽, और पैनल में एक पट्टी। आवाज़ नहीं है: ब्राउज़र इस साइट पर बजाने से मना करता है, स्क्रिप्ट की जानकारी में यह लिखा है। यह आपकी ओर से बोली नहीं लगाता: बोली कैप्चा से होकर जाती है। यह खुलते ही आता है, क्योंकि पहले-आओ-पहले-पाओ के हिसाब से ख़त्म होने वाली चीज़ सामान्य कार्डों की कुंजियाँ हैं। नीलामियों में जल्दी नहीं है: साइट बोली लगाने के लिए 24 घंटे देती है, जीतती है सबसे ऊँची बोली, सबसे तेज़ नहीं, और बोली लगाते ही आपका ARP रोक देती है — यानी जल्दी बोली लगाना सिर्फ़ वह बैलेंस छीनता है जिससे आप वॉल्ट का कोई गेम ले सकते थे। रद्द करने के लिए फिर से दबाएँ।', tipAuction: 'अंधी नीलामी ख़रीद नहीं है: आप एक ही बोली लगाते हैं और सिर्फ़ सबसे ऊँची बोलियाँ जीतती हैं, इसलिए पैनल शुरुआती रकम दिखाता है, आख़िरी क़ीमत नहीं। Dinoblade वाली में शुरुआत 100 ARP से थी और दस जीतने वाली बोलियाँ 7,000 से 8,500 के बीच रहीं। नीलामी खुली होने पर भी साइट इन कार्डों को «ख़त्म» दिखाती है, इसीलिए इन्हें बाक़ी से अलग पढ़ा जाता है।',
-            mTitle: 'यह पैनल क्या पढ़ता है', mIntro: 'यहाँ सब कुछ पेज से पढ़ा जाता है। यह स्क्रिप्ट कुछ नहीं लेती, बोली नहीं लगाती और किसी चीज़ में भाग नहीं लेती: वह सब कैप्चा से होकर जाता है, और स्क्रिप्ट से करना ही खाते बैन होने की वजह है।',
+            mIntro: 'यहाँ सब कुछ पेज से पढ़ा जाता है। यह स्क्रिप्ट कुछ नहीं लेती, बोली नहीं लगाती और किसी चीज़ में भाग नहीं लेती: वह सब कैप्चा से होकर जाता है, और स्क्रिप्ट से करना ही खाते बैन होने की वजह है।',
             mDaily: '00:00 UTC पर रीसेट: साइट पर समय, Twitch, कैलेंडर का दिन और लॉगिन की लगातार गिनती। यह समय साइट के ही कोड से आता है, अनुमान से नहीं।',
             mQuests: 'क्वेस्ट रीसेट नहीं होतीं। हर एक अपनी समय-सीमा वाली, एक बार की चीज़ है: दैनिक वाली खत्म होते ही गायब, Steam वाली सोमवार से सोमवार।',
             mTwitch: 'Twitch का ARP पाने के लिए कंट्रोल सेंटर की सूची के किसी चैनल पर AWA विजेट चालू चाहिए। सितंबर 2026 के माप के अनुसार Hive और Nexus पर, जिन्हें साइट दोगुनी रफ़्तार वाला बताती है, हर 2.5 मिनट में एक ARP मिलता है, और बाकी पर हर 5 मिनट में एक; साइट इसे बदल सकती है। यहाँ शून्य होने से यह साबित नहीं होता कि विजेट बंद है — कुछ देखने से पहले भी शून्य ही रहता है। कुछ आर्टिफ़ैक्ट रोज़ की सीमा 15 से ऊपर कर देते हैं: अतिरिक्त ARP 15 पूरे होने के बाद देखते रहने से उसी रफ़्तार से मिलता है, और फिर यह पंक्ति नई सीमा के हिसाब से गिनती है।',
@@ -675,7 +668,6 @@
             tipSimOther: 'आपके रजिस्टर में जो है पर रोज़ का स्रोत नहीं है: {n}। यह बिना टिक के है क्योंकि यह कम ही दोहराया जाता है।',
             mSim: 'बैटल पास की घड़ी एक सिम्युलेटर खोलती है। आप जो रोज़ करते हैं उस पर टिक करें, और यह बताता है कि आप बंद होने से पहले पास पूरा करते हैं या नहीं, या आप किस पड़ाव पर रुकेंगे और रोज़ कितना ARP कम है। हर पड़ाव में कितना बाक़ी है और पास ख़ुद जो ARP बूस्ट अभी देगा, वह उसके पेज से आता है; आपकी रफ़्तार आपके ARP रजिस्टर के पिछले 28 दिनों से, जो सिर्फ़ इसे खोलने पर मांगा जाता है, और दिन में एक बार।',
             mPassPage: 'पास के पेज पर, स्क्रिप्ट उस पड़ाव को नज़र के सामने लाकर हाइलाइट करती है जो अभी मायने रखता है: पहला जिसे लिया जा सकता है, उसकी विंडो खोलकर ताकि बटन हाथ में रहे, या अगर ऐसा कोई नहीं है, तो जो चल रहा है। और जब आप कोई पड़ाव लेते हैं, तो वह पेज फिर से लोड करती है: साइट उसे बिना रीलोड किए लिया हुआ दिखा देती है, लेकिन अगला पड़ाव और टोकन तब तक अपडेट नहीं होते जब तक पेज फिर से लोड न हो। लेना अब भी आपके हाथ में है।',
-            mVersion: 'संस्करण {v}',
             discord: 'Discord', tipDiscord: 'साइट कहती है कि Discord दो चीज़ों के लिए ARP देता है — पोल और «Arena Adventures» — और दोनों की रकम नहीं बताती। यहाँ का 5 वह है जो एक दिन में मिलते देखा गया है; किसी दिन ज़्यादा मिले तो यह पंक्ति वही दिखाएगी। साइट पर इसका काउंटर कहीं नहीं है, इसलिए यह आपके ही ARP रजिस्टर से पढ़ी जाती है, आज पर फ़िल्टर करके। यह सिर्फ़ सोमवार से शुक्रवार तक देता है: सप्ताहांत में यह पंक्ति चुप रहती है, बजाय ऐसा कुछ माँगने के जो किया ही नहीं जा सकता।',
             store: 'बैटल स्टोर', storePack: '{f} में {a} ARP', storeShort: '{n} टोकन कम हैं', qPass: 'बैटल पास', passNone: 'शुरू नहीं किया', passClosed: 'सीज़न खत्म', passClaim: '{n} लेना बाकी',
             tipPassStep: 'पड़ाव {n} / {t}: इसके लिए चाहिए {c} ARP में से आपके पास {v} हैं।', tipPassLeft: 'पूरा पास पूरा करने के लिए {f} ARP और चाहिए।', passEnds: 'बैटल पास: {v}', storeEnds: 'बैटल स्टोर: {v}', tipPassEnds: 'बैटल पास कब खत्म होता है। तब तक ARP उसके पड़ावों में गिना जाता है। टोकन उस समय नहीं मिटते: तभी बैटल स्टोर कुछ दिनों के लिए खुलता है।', tipStoreEnds: 'बैटल स्टोर कब बंद होता है: जो टोकन खर्च नहीं हुए, वे तब मिटा दिए जाते हैं।', tipStoreHave: 'आपके पास {n} टोकन हैं।', avistore: 'बैटल स्टोर बंद हो रहा है और आपके टोकन बचे हैं', storeAll: 'सभी खरीदे', storeSpent: 'टोकन खर्च हो गए', storeNone: 'किसी पैक के लिए काफ़ी नहीं', tipStoreNoMore: 'पास खत्म हो चुका है, इसलिए अब और टोकन नहीं मिलेंगे: जो आपके पास हैं, बस वही हैं।', tipRemindStore: 'बैटल स्टोर खुलते ही आपको बता देगा, हर उस पेज पर जहाँ स्क्रिप्ट चलती है। चेतावनी बाकियों जैसी ही है: एक डायलॉग जिसे बंद करना पड़ता है, टैब पर 👽, और पैनल में एक पट्टी। यह गेम के लिए है: सीज़न 0 में सारे गेम सोलह मिनट से कम में खत्म हो गए थे। ARP पैक खत्म नहीं होते, और बचे टोकन के बारे में पैनल स्टोर बंद होने से पहले ही बता देता है। यह आपकी ओर से कुछ नहीं खरीदता। रद्द करने के लिए फिर से दबाएँ।', avistoreopen: 'बैटल स्टोर खुल गया है',
@@ -822,6 +814,8 @@
         // La senal de completada es la CLASE y no el texto, que lo traduce Weglot.
         questDone: '.alert.alert-steam',
         marketCard: '.product-card',
+        // La rejilla que los filtros del Marketplace rehacen por AJAX (ver vigilarMarketplace).
+        marketGrid: '#product-grid-container',
         vaultCard: '.gamevault-marketplace-product',
         // El contador de apertura del Game Vault. Es UNO para toda la seccion —vive en su
         // banner, no en las tarjetas— y es el unico sitio donde el sitio publica CUANDO abre:
@@ -1099,10 +1093,23 @@
     // solo están en el Centro de control, así que en cualquier otra página llegan
     // DESPUÉS, con el fetch. Pintarla una vez la dejaba sin ellos para siempre.
     let _txtSub = null;
+    // El saldo, por lo mismo: se pintaba una sola vez con la global de la página, y en una
+    // pestaña abierta toda la tarde el panel decía «hace 1 minuto» con el saldo de cuando cargó.
+    let _txtArp = null;
 
     // Nivel · Racha 1/7 · Mes 8/28. Las dos cuentas van juntas porque juntas
     // dicen algo que por separado no: que la racha se rompe y el mes no.
     function pintarSub(acc, daily) {
+        // El saldo de la lectura del Centro de control SOLO si no es anterior a la carga de esta
+        // página: uno de la caché puede ser de hace cinco minutos, y la global de la página que
+        // acabas de abrir ya trae el que dejó una compra hecha entre medias. El empate es la
+        // misma página leída dos veces —o un fetch que vuelve en el mismo milisegundo—, y ahí
+        // da igual cuál gane.
+        if (_txtArp) {
+            const saldo = daily && typeof daily.balance === 'number' && daily.at >= acc.at
+                ? daily.balance : acc.balance;
+            _txtArp.textContent = saldo === null ? '' : t('balance', { v: nf.format(saldo) });
+        }
         if (!_txtSub) return;
         const bits = [];
         if (acc.tier !== null) bits.push(t('tier', { n: acc.tier }));
@@ -1332,6 +1339,9 @@
             // 0.99 con la carta equipada, 1 sin ella. Visto el 2026-09-25
             // (dom-marketplace-artifact-discount-2026-09-25.html).
             langDiscount: typeof g('artifactLangDiscount') === 'number' ? g('artifactLangDiscount') : 1,
+            // Cuándo se leyeron estas globales, para saber si un saldo leído después las supera
+            // (ver pintarSub).
+            at: Date.now(),
         };
     }
 
@@ -1439,6 +1449,11 @@
             // lo diario: `fetchDaily` ya pide esa página, así que salen gratis.
             racha: readRejilla(doc, SEL.rachaDias, 'consecutive_logins'),
             mes: readRejilla(doc, SEL.mesDias, 'monthly_logins'),
+            // El saldo viaja con lo diario por lo mismo: es la global `var arp_balance = N;` del
+            // bloque que el servidor pone en TODAS las páginas —está en el view-source de la
+            // portada (dom-homepage-src-2026-08.html), no lo escribe el JS—, así que llega en la
+            // respuesta del Centro de control que ya se pide.
+            balance: leerGlobalNum(doc, 'arp_balance'),
             at: Date.now(),
         };
 
@@ -1595,14 +1610,23 @@
         return { discord: discord, at: Date.now() };
     }
 
-    function getDiscord(forzar) {
+    // `forzar` lo piden el reloj y el ⟳; `aMano`, solo el ⟳ (ver pintar).
+    function getDiscord(forzar, aMano) {
         const now = new Date();
         try {
             const guardado = JSON.parse(recall(LOG_KEY) || 'null');
+            const deHoy = !!guardado && utcStamp(guardado.at) === utcStamp(now.getTime());
             // Una vez cobrada, la cifra ya no cambia hoy: se guarda para el resto
-            // del día. Mientras esté a cero se recomprueba cada cinco minutos.
-            if (!forzar && guardado && utcStamp(guardado.at) === utcStamp(now.getTime())
-                && (guardado.discord >= DISCORD_CAP || now.getTime() - guardado.at < 5 * 60 * 1000)) {
+            // del día. Y el fin de semana, sin nada cobrado, tampoco: no hay
+            // encuesta (ver finDeSemana). Eso vale también para el reloj, que hasta
+            // ahora la forzaba cada cuarto de hora igual; solo el ⟳ vuelve a mirar,
+            // por si algún sábado pagara.
+            if (!aMano && deHoy && (guardado.discord >= DISCORD_CAP
+                || (finDeSemana(now.getTime()) && !guardado.discord))) {
+                return Promise.resolve(guardado);
+            }
+            // Mientras esté a cero se recomprueba cada cinco minutos.
+            if (!forzar && deHoy && now.getTime() - guardado.at < 5 * 60 * 1000) {
                 return Promise.resolve(guardado);
             }
         } catch (e) { /* caché ilegible */ }
@@ -2420,6 +2444,20 @@
             const m = txt.match(re);
             if (!m) continue;
             try { return JSON.parse(m[1]); } catch (e) { /* no era JSON válido */ }
+        }
+        return null;
+    }
+
+    // Lo mismo para un global que es un número suelto (`var arp_balance = 217;`). Solo un literal:
+    // una asignación de otra cosa (`arp_balance = data.x`) no es el dato que mandó el servidor.
+    function leerGlobalNum(doc, nombre) {
+        const re = new RegExp('\\b' + nombre + '\\s*=\\s*(-?\\d+(?:\\.\\d+)?)\\s*;');
+        const scripts = doc.querySelectorAll('script');
+        for (let i = 0; i < scripts.length; i++) {
+            const txt = scripts[i].textContent;
+            if (!txt || txt.indexOf(nombre) < 0) continue;
+            const m = txt.match(re);
+            if (m) return Number(m[1]);
         }
         return null;
     }
@@ -3479,7 +3517,10 @@
 
         const acct = el('div', 'awa-w__acct');
         tip(acct, t('tipAcct'));
-        if (acc.balance !== null) acct.appendChild(el('span', 'awa-w__arp', t('balance', { v: nf.format(acc.balance) })));
+        // Siempre, aunque la global no traiga saldo: lo puede traer la lectura del Centro de control
+        // (ver pintarSub). Vacío no ocupa sitio.
+        _txtArp = el('span', 'awa-w__arp');
+        acct.appendChild(_txtArp);
         _txtSub = el('span', 'awa-w__sub');
         acct.appendChild(_txtSub);
         pintarSub(acc, null);
@@ -4467,6 +4508,19 @@
         });
     }
 
+    // Los filtros del Marketplace —tipo, rareza— NO recargan la página: el sitio pide
+    // `/marketplace/ajax/products` y cambia la rejilla entera con
+    // `$('#product-grid-container').html(html)` (su `loadProducts`, en
+    // dom-marketplace-artifact-discount-2026-09-25.html). Pintadas solo al arrancar, las tarjetas
+    // que llegaban así salían sin etiqueta. Se vigilan los hijos directos de la rejilla y nada más:
+    // las etiquetas van DENTRO de cada tarjeta, así que ponerlas no despierta al observador. Y
+    // `tagCard` se salta la tarjeta que ya lleva la suya.
+    function vigilarMarketplace(acc) {
+        const rejilla = document.querySelector(SEL.marketGrid);
+        if (!rejilla || typeof MutationObserver !== 'function') return;
+        new MutationObserver(() => paintMarketplace(acc)).observe(rejilla, { childList: true });
+    }
+
     // Una subasta a ciegas no se compra, se puja, así que los dos datos con los
     // que `tagCard` decide MIENTEN en esa tarjeta y hay que sacarla de ahí:
     //
@@ -4905,7 +4959,7 @@
         paintQuest();
         if (/^\/marketplace\/game-vault/.test(path)) paintVault(acc);
         else if (yaEstoyEn(STORE_URL)) paintStoreBanner();
-        else if (/^\/marketplace/.test(path)) paintMarketplace(acc);
+        else if (/^\/marketplace/.test(path)) { paintMarketplace(acc); vigilarMarketplace(acc); }
 
         let { box, list, relojes, refrescar } = buildWidget(acc, alCambiarAlerta);
         document.body.appendChild(box);
@@ -4965,7 +5019,8 @@
         //
         //   'inicial' — lo que haya en la página, y si no, la caché; solo pide lo
         //               que falte. Es lo que se hace al cargar.
-        //   'auto'    — el reloj. Fuerza SOLO lo volátil: el día y Discord. El
+        //   'auto'    — el reloj. Fuerza SOLO lo volátil: el día y Discord (este,
+        //               mientras pueda cambiar: ver getDiscord). El
         //               pase cambia una vez al día, y forzarlo cada cuarto de hora
         //               era una petición tirada a la basura por ciclo.
         //   'manual'  — el botón. Fuerza las tres, que para eso lo pulsas.
@@ -4986,7 +5041,7 @@
             // hora, no con el cuarto de hora.
             return Promise.all([getDaily(dia),
                 solo ? null : getPass(modo === 'manual'),
-                solo ? null : getDiscord(dia),
+                solo ? null : getDiscord(dia, modo === 'manual'),
                 solo ? null : getEvento(modo === 'manual')])
                 .then(([daily, pass, discord, evento]) => {
                     // Antes de fusionar y de pintar: el aviso de tope se decide al pintar y
@@ -5208,7 +5263,13 @@
             // vez daría por pendiente algo que se acaba de hacer.
             if (ahora - _intentoEn < cada) return false;
             const ajeno = Number(recall(REFRESH_KEY)) || 0;
-            if (ahora - ajeno < cada) return pintarDeAlmacen();
+            if (ahora - ajeno < cada) {
+                // La lectura de la otra pestaña cuenta como intento de esta. Si no, `_intentoEn`
+                // seguía viejo y cada tic de 30 s volvía a entrar aquí y repintaba el panel —el
+                // tooltip abierto y el foco de teclado se iban con él— hasta que `ajeno` caducaba.
+                _intentoEn = ajeno;
+                return pintarDeAlmacen();
+            }
             // Lo de siempre si toca por el reloj normal o por la ventana; solo el día
             // si lo adelanta la carrera, o si la pestaña está de fondo.
             const porCarrera = !enVentana && (document.hidden || ahora - _intentoEn < REFRESH_MS);
@@ -5243,6 +5304,18 @@
             if (amaneció()) {
                 ultimo.daily = null;
                 ultimo.discord = null;
+                // Salvo que otra pestaña ya haya leído el día nuevo: con varias abiertas, cada una
+                // pedía el Centro de control y el registro en el mismo minuto. No basta con que
+                // REFRESH_KEY sea de hoy —se escribe al EMPEZAR a leer, y la lectura puede seguir
+                // en vuelo—: hacen falta además el Centro de control y el registro ya guardados con
+                // fecha de hoy. Con uno solo, la línea del otro se quedaría vacía hasta el cuarto de
+                // hora siguiente, porque `_intentoEn` frena la relectura.
+                const ajeno = Number(recall(REFRESH_KEY)) || 0;
+                if (utcStamp(ajeno) === utcStamp(Date.now()) && leerAlmacen(CACHE_KEY)
+                    && leerAlmacen(LOG_KEY) && pintarDeAlmacen()) {
+                    _intentoEn = ajeno;
+                    return;
+                }
                 pintar('auto');
                 return;
             }

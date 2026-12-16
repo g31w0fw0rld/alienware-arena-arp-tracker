@@ -878,9 +878,12 @@ console.log('\n=== 24.1 La caché de Discord evita repetir la petición ===');
 }
 {
   // A cero y con la caché vieja, sí se recomprueba: puede llegar en cualquier
-  // momento del día.
+  // momento del día. Entre semana: el sábado y el domingo, a cero, ya no se
+  // recomprueba solo (§79), así que con la fecha real esta prueba fallaba en fin
+  // de semana —el mismo tropiezo que el de §24, arriba—.
   const w = mount('dom-control-center-2026-08.html', '/control-center', (win) => {
-    win.localStorage.setItem('awa-arp-log', JSON.stringify({ discord: 0, at: Date.now() - 10 * 60 * 1000 }));
+    relojEnDia(win, '2026-08-26T12:00:00Z');
+    win.localStorage.setItem('awa-arp-log', JSON.stringify({ discord: 0, at: Date.parse('2026-08-26T11:50:00Z') }));
     win.__respuestas = { 'arp-log': leer('dom-account-arp-log-completo-2026-08.html') };
   }); await tick(); await tick();
   check('a cero y caducada, se vuelve a pedir', w.fetched.some((u) => /arp-log/.test(u)),
@@ -4865,6 +4868,229 @@ console.log('\n=== 75. Los topes del día: tiempo en el sitio y Twitch, con arte
       && /The second is the run towards a daily cap/.test(readme) && /La segunda es la carrera hacia un tope diario/.test(readme)
       && !/The single exception is the half hour/.test(readme) && !/La única excepción es la media hora/.test(readme), '');
   }
+}
+
+console.log('\n=== 76. Lo que trajo otra pestaña se pinta UNA vez, no en cada tic ===');
+// Hasta 1.3.18 la rama de `revisarRefresco` que repinta desde el almacén no movía `_intentoEn`:
+// con otra pestaña leyendo, cada tic de 30 s volvía a entrar y rehacía el panel —con el tooltip
+// abierto y el foco de teclado dentro— hasta que la lectura ajena cumplía su cuarto de hora.
+{
+  let mover;
+  const w = mount('dom-homepage-src-2026-08.html', '/', (win) => {
+    mover = relojMovible(win, 600);
+    win.__respuestas = { 'control-center': leer('dom-control-center-twitch-completed-2026-08.html') };
+    capturarTics(win);
+  }); await tick(); await tick();
+  check('control: el panel tiene líneas', lines(w).length > 0, lines(w).length + '');
+  // Un repintado rehace las líneas (`renderDaily` vacía la lista), así que una marca puesta en
+  // la primera solo sobrevive si nadie repintó.
+  const marcar = () => { const n = w.document.querySelector('#awa-arp-widget .awa-w__line'); if (n) n.setAttribute('data-prueba', '1'); };
+  const sigue = () => !!w.document.querySelector('#awa-arp-widget .awa-w__line[data-prueba]');
+  // Veinte minutos después de cargar; otra pestaña leyó hace uno.
+  mover(580);
+  w.localStorage.setItem('awa-arp-refresh', String(w.Date.now() - 60000));
+  const pedidas = w.fetched.length;
+  marcar();
+  tic(w); await tick();
+  check('control: el primer tic pinta lo de la otra pestaña, sin pedir nada',
+    !sigue() && w.fetched.length === pedidas, 'sigue: ' + sigue() + ' · ' + JSON.stringify(w.fetched.slice(pedidas)));
+  marcar();
+  let repintados = 0;
+  for (let i = 1; i <= 6; i++) {
+    mover(580 - i * 0.5);
+    tic(w); await tick();
+    if (!sigue()) { repintados++; marcar(); }
+  }
+  check('y en los seis tics siguientes no lo vuelve a rehacer', repintados === 0, 'repintados: ' + repintados);
+  check('ni pide nada', w.fetched.length === pedidas, JSON.stringify(w.fetched.slice(pedidas)));
+}
+
+console.log('\n=== 77. Los filtros del Marketplace cambian la rejilla sin recargar ===');
+// El sitio no recarga al filtrar: pide `/marketplace/ajax/products` y hace
+// `$('#product-grid-container').html(html)` (su `loadProducts`, en el volcado). Esa respuesta no
+// está volcada; lo que entra ahí es la misma rejilla filtrada, así que se usa la del propio
+// volcado con solo sus tres primeros bloques.
+{
+  const F = 'dom-marketplace-artifact-discount-2026-09-25.html';
+  const limpio = new JSDOM(leer(F), { virtualConsole: new VirtualConsole() }).window.document;
+  const rejilla = limpio.getElementById('product-grid-container');
+  const total = rejilla.querySelectorAll('.product-card').length;
+  const bloques = Array.from(rejilla.querySelector('.marketplace-rewards-product-grid').children);
+  bloques.slice(3).forEach((b) => b.remove());
+  const filtrada = rejilla.innerHTML;
+  const idsFiltrados = Array.from(rejilla.querySelectorAll('.product-card')).map((c) => c.id);
+
+  const w = mount(F, '/marketplace/'); await tick();
+  const conEtiqueta = () => Array.from(w.document.querySelectorAll('#product-grid-container .product-card'))
+    .filter((c) => c.querySelector('.awa-tag')).map((c) => c.id);
+  const alCargar = conEtiqueta();
+  const esperadas = idsFiltrados.filter((id) => alCargar.indexOf(id) >= 0);
+  check('control: al cargar se etiquetan las tarjetas', alCargar.length > 0 && total > 3, alCargar.length + ' de ' + total);
+  check('control: el filtro deja tarjetas que al cargar llevaban etiqueta', esperadas.length > 0, idsFiltrados.join(', '));
+
+  w.document.getElementById('product-grid-container').innerHTML = filtrada;
+  await tick();
+  const tarjetas = w.document.querySelectorAll('#product-grid-container .product-card').length;
+  check('control: la rejilla se cambió de verdad', tarjetas === idsFiltrados.length && tarjetas < total, tarjetas + ' de ' + total);
+  const despues = conEtiqueta();
+  check('las tarjetas que llegan con el filtro llevan su etiqueta',
+    esperadas.every((id) => despues.indexOf(id) >= 0), despues.length + ' de ' + esperadas.length);
+  check('y una sola por tarjeta',
+    w.document.querySelectorAll('#product-grid-container .awa-tag').length === despues.length,
+    w.document.querySelectorAll('#product-grid-container .awa-tag').length + '');
+}
+
+console.log('\n=== 78. El saldo se pone al día con la lectura del Centro de control ===');
+// Se pintaba una vez, con la global de la página: en una pestaña abierta toda la tarde, el panel
+// decía «hace un momento» al lado del saldo de cuando cargó.
+{
+  // La global la pone el SERVIDOR, no el JS del sitio: está literal en el view-source de la
+  // portada. Es lo que encontrará DOMParser en la respuesta de fetch, que no ejecuta scripts.
+  check('control: `var arp_balance = 49;` viene en el view-source de la portada',
+    /var arp_balance = 49;/.test(leer('dom-homepage-src-2026-08.html')));
+  let mover;
+  const w = mount('dom-homepage-src-2026-08.html', '/', (win) => {
+    mover = relojMovible(win, 600);
+    win.__respuestas = { 'control-center': leer('dom-control-center-2026-08-24.html') };
+    capturarTics(win);
+  }); await tick(); await tick();
+  check('control: la página trae 49 en su global', w.arp_balance === 49, String(w.arp_balance));
+  check('al cargar, gana el Centro de control recién leído (217)', txt(w, '.awa-w__arp') === '217 ARP', txt(w, '.awa-w__arp'));
+  w.__respuestas['control-center'] = leer('dom-control-center-twitch-progress-2026-08.html');
+  mover(580); tic(w); await tick(); await tick();
+  check('control: el reloj volvió a pedir el Centro de control',
+    w.fetched.filter((u) => /control-center$/.test(u)).length === 2, JSON.stringify(w.fetched));
+  check('y el saldo sigue a esa lectura (292)', txt(w, '.awa-w__arp') === '292 ARP', txt(w, '.awa-w__arp'));
+}
+{
+  // Una lectura guardada de ANTES de cargar la página no le gana a la global de la página.
+  const w1 = mount('dom-homepage-src-2026-08.html', '/', (win) => {
+    win.__respuestas = { 'control-center': leer('dom-control-center-2026-08-24.html') };
+  }); await tick(); await tick();
+  const guardado = JSON.parse(w1.localStorage.getItem('awa-arp-daily') || 'null');
+  check('control: la lectura guardada lleva su saldo', !!guardado && guardado.balance === 217, guardado && String(guardado.balance));
+  if (guardado) guardado.at = Date.now() - 60000;
+  const w = mount('dom-homepage-src-2026-08.html', '/', (win) => {
+    win.localStorage.setItem('awa-arp-daily', JSON.stringify(guardado));
+  }); await tick(); await tick();
+  check('control: no pidió el Centro de control, usó la caché',
+    !w.fetched.some((u) => /control-center$/.test(u)), JSON.stringify(w.fetched));
+  check('y el saldo es el de la página, que es más nuevo (49)', txt(w, '.awa-w__arp') === '49 ARP', txt(w, '.awa-w__arp'));
+}
+
+console.log('\n=== 79. Discord: el reloj no lo pide cuando ya no puede cambiar ===');
+// Hasta 1.3.18 el modo automático forzaba el registro cada cuarto de hora aunque estuviera a 5/5
+// —la cifra ya no cambia en el día— o fuera fin de semana sin nada cobrado —no hay encuesta—.
+{
+  // Reloj absoluto y movible: hace falta elegir el día de la semana, y `relojMovible` va a hoy.
+  function relojFijoMovible(win, iso) {
+    let fijo = Date.parse(iso);
+    const Real = win.Date;
+    function Falso(...a) { return a.length ? new Real(...a) : new Real(fijo); }
+    Falso.prototype = Real.prototype;
+    Falso.now = () => fijo;
+    Falso.parse = Real.parse;
+    Falso.UTC = Real.UTC;
+    win.Date = Falso;
+    return (min) => { fijo += min * 60000; };
+  }
+  const montarDiscord = (iso, discord) => {
+    let avanzar;
+    const w = mount('dom-control-center-2026-08.html', '/control-center', (win) => {
+      avanzar = relojFijoMovible(win, iso);
+      win.localStorage.setItem('awa-arp-log', JSON.stringify({ discord: discord, at: Date.parse(iso) - 20 * 60000 }));
+      win.__respuestas = {
+        'control-center': leer('dom-control-center-2026-08.html'),
+        'arp-log': leer('dom-account-arp-log-completo-2026-08.html'),
+      };
+      capturarTics(win);
+    });
+    return { w, avanzar };
+  };
+  const registro = (w) => w.fetched.filter((u) => /arp-log/.test(u)).length;
+  const centro = (w) => w.fetched.filter((u) => /control-center$/.test(u)).length;
+  {
+    const { w, avanzar } = montarDiscord('2026-08-26T12:00:00Z', 5);   // miércoles, ya cobrada
+    await tick(); await tick();
+    const c0 = centro(w);
+    avanzar(20); tic(w); await tick(); await tick();
+    check('control: a los 20 minutos el reloj relee el Centro de control', centro(w) === c0 + 1, JSON.stringify(w.fetched));
+    check('cobrada (5/5), el reloj no vuelve a pedir el registro', registro(w) === 0, JSON.stringify(w.fetched));
+    const d = lines(w).find((l) => /Discord/.test(l[0]));
+    check('y la línea sigue en 5/5', d && d[1] === '5/5 ✅', d && d.join(' | '));
+  }
+  {
+    const { w, avanzar } = montarDiscord('2026-08-22T12:00:00Z', 0);   // sábado, nada cobrado
+    await tick(); await tick();
+    const c0 = centro(w);
+    avanzar(20); tic(w); await tick(); await tick();
+    check('control: el sábado el reloj también relee el Centro de control', centro(w) === c0 + 1, JSON.stringify(w.fetched));
+    check('el sábado sin nada cobrado no se pide el registro, ni al cargar ni con el reloj', registro(w) === 0, JSON.stringify(w.fetched));
+    w.document.querySelector('#awa-arp-widget .awa-w__refresh').click(); await tick(); await tick();
+    check('pero el ⟳ sí lo mira, por si algún sábado pagara', registro(w) === 1, JSON.stringify(w.fetched));
+  }
+  {
+    // Control positivo: entre semana y a cero, el reloj lo sigue pidiendo.
+    const { w, avanzar } = montarDiscord('2026-08-26T12:00:00Z', 0);
+    await tick(); await tick();
+    const r0 = registro(w);
+    avanzar(20); tic(w); await tick(); await tick();
+    check('entre semana y a cero, el reloj sí pide el registro', registro(w) === r0 + 1, JSON.stringify(w.fetched));
+  }
+}
+
+console.log('\n=== 80. Al amanecer, si otra pestaña ya leyó el día nuevo, se pinta lo suyo ===');
+// Con varias pestañas abiertas, cada una pedía el Centro de control y el registro en el mismo
+// minuto de las 00:00 UTC.
+{
+  // Lo que deja la otra pestaña: su lectura del día nuevo, ya guardada.
+  const otra = mount('dom-control-center-twitch-progress-2026-08.html', '/control-center', (win) => {
+    relojMovible(win, -2);
+  }); await tick(); await tick();
+  const suDia = otra.localStorage.getItem('awa-arp-daily');
+  check('control: la otra pestaña dejó su lectura', !!suDia);
+  const preparar = (conRegistro) => {
+    let mover;
+    const w = mount('dom-homepage-src-2026-08.html', '/', (win) => {
+      mover = relojMovible(win, 3);
+      win.__respuestas = { 'control-center': leer('dom-control-center-twitch-completed-2026-08.html') };
+      capturarTics(win);
+    });
+    return { w, cruzar: () => {
+      mover(-2);
+      const ahora = w.Date.now();
+      w.localStorage.setItem('awa-arp-refresh', String(ahora - 10000));
+      w.localStorage.setItem('awa-arp-daily', suDia);
+      if (conRegistro) w.localStorage.setItem('awa-arp-log', JSON.stringify({ discord: 0, at: ahora - 5000 }));
+      else w.localStorage.removeItem('awa-arp-log');
+    } };
+  };
+  {
+    const { w, cruzar } = preparar(true); await tick(); await tick();
+    const c0 = w.fetched.filter((u) => /control-center$/.test(u)).length;
+    cruzar(); tic(w); await tick(); await tick();
+    check('con el día y el registro de otra pestaña ya guardados, no se pide nada',
+      w.fetched.filter((u) => /control-center$/.test(u)).length === c0, JSON.stringify(w.fetched));
+    const tos = lines(w).find((l) => /Tiempo/.test(l[0]));
+    check('y se pinta el día nuevo que leyó ella (2/5)', tos && tos[1] === '2/5', tos && tos.join(' | '));
+  }
+  {
+    // Control: si su registro aún no ha llegado, esta pide; si no, Discord se quedaría vacío
+    // hasta el cuarto de hora siguiente.
+    const { w, cruzar } = preparar(false); await tick(); await tick();
+    const c0 = w.fetched.filter((u) => /control-center$/.test(u)).length;
+    cruzar(); tic(w); await tick(); await tick();
+    check('sin su registro todavía, esta pestaña lee por su cuenta',
+      w.fetched.filter((u) => /control-center$/.test(u)).length === c0 + 1, JSON.stringify(w.fetched));
+  }
+}
+
+console.log('\n=== 81. Las claves i18n sin uso ya no están ===');
+{
+  const muertas = ['more', 'close', 'mTitle', 'mVersion'];
+  const quedan = muertas.filter((k) => new RegExp('[\\s{,]' + k + ": '").test(SCRIPT));
+  check('more, close, mTitle y mVersion no están en ningún idioma', quedan.length === 0, quedan.join(', '));
+  check('ni las pide ninguna llamada', muertas.every((k) => SCRIPT.indexOf("t('" + k + "'") < 0), '');
 }
 
 console.log('\n' + (fail ? '✗ ' : '✓ ') + ok + ' comprobaciones pasadas, ' + fail + ' fallidas\n');
