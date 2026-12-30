@@ -5093,6 +5093,96 @@ console.log('\n=== 81. Las claves i18n sin uso ya no están ===');
   check('ni las pide ninguna llamada', muertas.every((k) => SCRIPT.indexOf("t('" + k + "'") < 0), '');
 }
 
+console.log('\n=== 82. Con el calendario abierto, la página no se mueve debajo de él ===');
+{
+  // La capa del sitio es `absolute`, con la ✕ arriba del todo, y mientras está abierta el `body`
+  // no deja mover la página con la rueda. Bajar con `scrollTo` se llevaba la ✕ fuera de la
+  // pantalla y el calendario se quedaba colgado. El doble copia `togglePromotionalCalendar()` y
+  // `hideOverlay()`: al cerrar, primero quita la clase y DESPUÉS sube la página del todo.
+  const CC = 'dom-control-center-streak-monthly-2026-08.html';
+  const capa = (w) => w.document.querySelector('.overlay');
+  const abierta = (w) => capa(w).classList.contains('active');
+  const sitio = (win, abiertaAlCargar) => {
+    const d = win.document;
+    win.__bajadas = []; win.__abiertaAlBajar = [];
+    win.scrollTo = (o) => { win.__bajadas.push(o); win.__abiertaAlBajar.push(abierta(win)); };
+    const poner = (si) => {
+      capa(win).classList[si ? 'add' : 'remove']('no-click', 'active', 'promo-cal');
+      d.querySelector('.overlay-content').innerHTML = si ? d.querySelector('#promotional-calendar-container').innerHTML : '';
+      win.scrollTo({ top: 0, behavior: 'smooth', delSitio: true });
+    };
+    d.querySelector('.nav-item-promo').addEventListener('click', () => poner(!abierta(win)));
+    d.querySelector('#dismiss-overlay').addEventListener('click', () => { if (abierta(win)) poner(false); });
+    capa(win).classList.remove('no-click', 'active', 'promo-cal');
+    if (abiertaAlCargar) poner(true);
+    win.__bajadas.length = 0; win.__abiertaAlBajar.length = 0;
+  };
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const tarjeta = (w, sel) => w.document.querySelector(sel).closest('.user-profile__profile-card');
+  {
+    const w = mount(CC, '/control-center', (win) => sitio(win, false)); await tick(); await tick();
+    filaDe(w, /Calendario|Calendar/).click();
+    check('control: la línea del calendario lo abre', abierta(w), capa(w).className);
+    w.__bajadas.length = 0; w.__abiertaAlBajar.length = 0;
+    filaDe(w, /Twitch/).click();
+    check('pulsar otra línea lo cierra', !abierta(w), capa(w).className);
+    const ultima = w.__bajadas[w.__bajadas.length - 1];
+    check('la bajada a Twitch va detrás de la subida del sitio, y es la que queda',
+      w.__bajadas.length === 2 && !!w.__bajadas[0].delSitio && !ultima.delSitio, JSON.stringify(w.__bajadas));
+    check('y nunca se movió la página con él abierto', !w.__abiertaAlBajar.includes(true), JSON.stringify(w.__abiertaAlBajar));
+    check('y resalta su sección', tarjeta(w, '#control-center__twitch-arp').classList.contains('awa-foco'), '');
+    filaDe(w, /Calendario|Calendar/).click();
+    check('y el calendario se puede volver a abrir', abierta(w), capa(w).className);
+  }
+  {
+    // Si el sitio cambiara su ✕ y no se pudiera cerrar, mejor no bajar que dejarlo colgado.
+    const w = mount(CC, '/control-center', (win) => { sitio(win, true); win.document.querySelector('#dismiss-overlay').remove(); });
+    await tick(); await tick();
+    filaDe(w, /Twitch/).click();
+    check('sin forma de cerrarlo, no baja', w.__bajadas.length === 0 && abierta(w), JSON.stringify(w.__bajadas));
+  }
+  {
+    // Al llegar desde otra página con el calendario que el sitio abre solo la primera vez del día.
+    const w = mount(CC, '/control-center', (win) => {
+      win.sessionStorage.setItem('awa-arp-foco', JSON.stringify({ clave: 'qSteam', at: Date.now() }));
+      sitio(win, true);
+    });
+    await tick(); await espera(500);
+    check('una bajada automática no te cierra el calendario ni baja', abierta(w) && w.__bajadas.length === 0, JSON.stringify(w.__bajadas));
+    w.document.querySelector('#dismiss-overlay').click(); await tick();
+    check('y al cerrarlo tú, baja a su sección',
+      w.__bajadas.length === 2 && !w.__bajadas[1].delSitio
+        && tarjeta(w, '[id^="control-center__steam-quest-status-"]').classList.contains('awa-foco'), JSON.stringify(w.__bajadas));
+  }
+  {
+    const w = mount('dom-battle-pass-2026-08.html', '/control-center/battle-pass/1', (win) => {
+      win.__scroll = [];
+      win.Element.prototype.scrollIntoView = function () { win.__scroll.push(this); };
+      win.document.querySelectorAll('.bp-map__background').forEach((img) => {
+        Object.defineProperty(img, 'complete', { configurable: true, get: () => true });
+      });
+      sitio(win, true);
+    });
+    await tick(); await tick();
+    check('la página del pase tampoco baja con él abierto', abierta(w) && !w.__scroll.length && !w.document.querySelector('.awa-foco'), String(w.__scroll.length));
+    w.document.querySelector('#dismiss-overlay').click(); await tick();
+    check('y al cerrarlo, va al hito que toca, una vez',
+      w.__scroll.filter((n) => n.classList.contains('bp-marker')).length === 1, String(w.__scroll.length));
+  }
+  {
+    const w = mount('dom-steam-community-event-live-joined-artifact-2026-09-24.html', '/steam/community-event/warframe-community-event-7', (win) => {
+      sitio(win, true);
+      win.__sel = [];
+      const celdas = [...win.document.querySelectorAll('.main-carousel .carousel-cell')];
+      win.main_flkty = { cells: celdas.map((e) => ({ element: e })), select: (i) => win.__sel.push(i) };
+    });
+    await tick(); await tick();
+    check('la de un evento tampoco', abierta(w) && w.__bajadas.length === 0 && w.__sel.length === 0, JSON.stringify(w.__bajadas));
+    w.document.querySelector('#dismiss-overlay').click(); await tick();
+    check('y al cerrarlo, va a su hito', w.__sel.length === 1 && w.__bajadas.length === 2 && !w.__bajadas[1].delSitio, JSON.stringify([w.__sel, w.__bajadas]));
+  }
+}
+
 console.log('\n' + (fail ? '✗ ' : '✓ ') + ok + ' comprobaciones pasadas, ' + fail + ' fallidas\n');
 process.exit(fail ? 1 : 0);
 }

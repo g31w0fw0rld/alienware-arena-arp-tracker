@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Alienware Arena ARP Tracker
 // @namespace    http://tampermonkey.net/
-// @version      1.3.19
+// @version      1.3.20
 // @description  ARP panel for Alienware Arena. Almost everything you earn there expires —at 00:00 UTC, on Monday, when the season closes, when an event ends— and the site never says it in one place. This panel does: on any page, what you have left to do, how long you have and a warning before you lose it. It only reads, it never claims. Every line is explained in "Learn more", inside the panel, and the rest is in the repository. Eight languages.
 // @icon         data:image/png;base64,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
 // @match        https://www.alienwarearena.com/*
@@ -16,7 +16,7 @@
 (function () {
     'use strict';
 
-    const SCRIPT_VERSION = '1.3.19';
+    const SCRIPT_VERSION = '1.3.20';
 
     // ------------------------------------------------------------------
     // Idiomas
@@ -721,6 +721,9 @@
         // DIBUJO —hoy el de Intel, en otro volcado otro—, así que el panel no
         // puede llamarlo «el de Intel»: lo sitúa por dónde está.
         calTrigger: '.nav-item-promo',
+        // La capa del sitio donde se abre el calendario, y su ✕ (ver overlayAbierto).
+        overlay: '.overlay',
+        overlayX: '#dismiss-overlay',
         // Las DOS rejillas de recompensa por inicio de sesión, que no son el
         // calendario de arriba y tampoco son la misma cosa entre sí (ver readRejilla).
         rachaDias: '#streak-days [data-day]',
@@ -3664,6 +3667,41 @@
         return n.closest('.user-profile__profile-card') || n.closest('.lh-sm') || n;
     }
 
+    // El calendario de campaña se abre en una capa del sitio que NO es fija: es `absolute`, mide
+    // una pantalla y lleva la ✕ arriba del todo. Mientras está abierta el `body` lleva
+    // `no-overflow`, que impide mover la página con la rueda pero no con `scrollTo`. Así que
+    // bajar a una sección con el calendario abierto se llevaba la ✕ fuera de la pantalla y no
+    // dejaba volver a por ella: el calendario se quedaba colgado (lo vio el usuario el
+    // 2026-12-30). De ahí la regla: **con esa capa abierta, el script no mueve la página**.
+    //
+    //   - Si lo pide un clic en el panel, se cierra antes, con la ✕ del propio sitio: pedir otra
+    //     sección es haber terminado con el calendario.
+    //   - Si es una bajada automática al cargar, se espera a que la cierres tú. La primera
+    //     página del día la abre el sitio solo, y cerrártela sería esconderte la recompensa.
+    function overlayAbierto() {
+        const capa = document.querySelector(SEL.overlay);
+        return !!capa && capa.classList.contains('active');
+    }
+
+    function cerrarOverlay() {
+        if (!overlayAbierto()) return true;
+        const x = document.querySelector(SEL.overlayX);
+        if (x) x.click();
+        return !overlayAbierto();
+    }
+
+    // El sitio, al cerrar, sube la página del todo DESPUÉS de quitar la clase. El observador
+    // avisa cuando ese código ya ha terminado, así que la bajada va detrás y es la que queda.
+    function alCerrarOverlay(hacer) {
+        if (typeof MutationObserver !== 'function') return;
+        const obs = new MutationObserver(() => {
+            if (overlayAbierto()) return;
+            obs.disconnect();
+            hacer();
+        });
+        obs.observe(document.querySelector(SEL.overlay), { attributes: true, attributeFilter: ['class'] });
+    }
+
     // Bajar la página hasta un elemento con su borde de arriba justo debajo de la barra fija
     // del sitio, y no centrado: la tarjeta de Twitch es más alta que la pantalla —la lista de
     // canales entera—, y centrarla dejaba fuera justo su principio, el título «Ver Twitch» del
@@ -3690,7 +3728,7 @@
 
     function enfocar(clave) {
         const destino = seccionCC(clave);
-        if (!destino) return false;
+        if (!destino || !cerrarOverlay()) return false;
         bajarA(destino);
         resaltar(destino);
         return true;
@@ -3720,7 +3758,10 @@
         if (!f || !CC_SECCION[f.clave] || !(Date.now() - f.at < 60 * 1000)) return;
         // Un respiro para que la página termine de colocarse: las imágenes de arriba empujan
         // las tarjetas al cargar, y bajar antes deja el destino fuera de la vista.
-        setTimeout(() => enfocar(f.clave), 400);
+        setTimeout(() => {
+            if (overlayAbierto()) alCerrarOverlay(() => enfocar(f.clave));
+            else enfocar(f.clave);
+        }, 400);
     }
 
     // ------------------------------------------------------------------
@@ -3776,6 +3817,7 @@
             : Array.from(document.querySelectorAll('.main-carousel .carousel-cell'));
         const i = celdas.indexOf(celda);
         if (i < 0) return;
+        if (overlayAbierto()) { alCerrarOverlay(() => enfocarHito(intento)); return; }
         try { flk.select(i); } catch (e) { return; }
         if (unido) bajarA(celda.closest('.rewards-section') || celda);
         resaltar(celda);
@@ -3815,6 +3857,7 @@
         const fondo = mapa && mapa.querySelector('.bp-map__background');
         const n = intento || 0;
         if (fondo && fondo.complete === false && n < 16) { setTimeout(() => enfocarPase(n + 1), 250); return; }
+        if (overlayAbierto()) { alCerrarOverlay(() => enfocarPase(n)); return; }
         centrar(marca);
         resaltar(marca);
         if (marca.getAttribute('data-state') === 'unlockable' && !marca.classList.contains('bp-marker--popup-open')) {
